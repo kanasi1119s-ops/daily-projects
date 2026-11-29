@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>発注書メーカー | フリーランス取引条件の明示</title>
+<meta name="description" content="フリーランス・事業者間取引適正化等法の取引条件明示に必要な項目を入力して発注書を作成。支払期日の60日チェック付き。入力内容は端末内で処理され送信されません。">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<header>
+  <h1>発注書メーカー</h1>
+  <p>フリーランスへの発注時に明示すべき項目を入力し、支払期日の60日ルールをチェックして発注書を作成します。<br>入力内容はこの端末のブラウザ内だけで処理され、サーバーへは送信されません。</p>
+</header>
+<main>
+  <form id="form" class="card" novalidate>
+    <h2>入力</h2>
+    <label>発注者(業務委託事業者)の名称 <span class="req">必須</span><input name="clientName" autocomplete="off"></label>
+    <label>受注者(フリーランス)の名称 <span class="req">必須</span><input name="freelancerName" autocomplete="off"></label>
+    <label>業務委託をした日 <span class="req">必須</span><input type="date" name="orderDate"></label>
+    <label>業務(給付)の内容 <span class="req">必須</span><textarea name="content" rows="3" placeholder="例: コーポレートサイトのバナー画像3点の制作(仕様は別紙のとおり)"></textarea></label>
+    <label>受領(提供)期日 <span class="req">必須</span><input type="date" name="deliveryDate"></label>
+    <label>受領(提供)場所 <span class="opt">任意</span><input name="deliveryPlace" placeholder="例: メールで納品"></label>
+    <label class="inline"><input type="checkbox" name="inspects"> 検査をする</label>
+    <label id="inspectionRow" hidden>検査完了日 <span class="req">必須</span><input type="date" name="inspectionDate"></label>
+    <label>報酬の額 <span class="req">必須</span><input name="amount" placeholder="例: 100,000円(税別) / 算定方法でも可"></label>
+    <label>支払期日 <span class="req">必須</span><input type="date" name="paymentDate"></label>
+    <p id="limit" class="hint"></p>
+    <label>支払方法 <span class="opt">任意</span><input name="paymentMethod" placeholder="例: 銀行振込(手数料は発注者負担)"></label>
+    <button type="button" id="reset" class="secondary">入力をクリア</button>
+  </form>
+  <section class="card">
+    <h2>チェック結果</h2>
+    <ul id="issues" aria-live="polite"></ul>
+    <h2>プレビュー</h2>
+    <pre id="preview" class="preview"></pre>
+    <div class="actions">
+      <button type="button" id="copy">テキストをコピー</button>
+      <button type="button" id="print">印刷 / PDF保存</button>
+    </div>
+    <p id="status" class="hint" role="status"></p>
+  </section>
+</main>
+<footer>
+  <p>本ツールは法律相談ではありません。法令の適用有無・記載内容の最終判断は、公正取引委員会・厚生労働省の公表資料の確認、または専門家(弁護士等)にご相談ください。取適法(中小受託取引適正化法)の対象取引には別の記載事項があり、本ツールは対応していません。</p>
+</footer>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>
