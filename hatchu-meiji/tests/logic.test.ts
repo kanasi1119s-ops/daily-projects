@@ -38,6 +38,10 @@ describe('validate', () => {
   it('検査ありで検査完了日なしはエラー', () => {
     expect(validate({ ...ok(), inspects: true }).some(i => i.field === 'inspectionDate')).toBe(true);
   });
+  it('検査完了日が受領期日より前は警告', () => {
+    const i = validate({ ...ok(), inspects: true, inspectionDate: '2026-04-02' });
+    expect(i.some(x => x.field === 'inspectionDate' && x.level === 'warn')).toBe(true);
+  });
   it('受領期日が委託日より前はエラー', () => {
     expect(validate({ ...ok(), deliveryDate: '2026-03-01' }).some(i => i.field === 'deliveryDate')).toBe(true);
   });
@@ -47,6 +51,11 @@ describe('validate', () => {
 });
 
 describe('renderText', () => {
+  it('未入力は【未入力】と表示', () => {
+    const t = renderText({ ...emptyForm(), inspects: true });
+    expect(t).not.toMatch(/: *$/m);
+    expect(t).toContain('【未入力】');
+  });
   it('主要項目が含まれる', () => {
     const t = renderText({ ...ok(), inspects: true, inspectionDate: '2026-05-10' });
     expect(t).toContain('2026年4月1日');

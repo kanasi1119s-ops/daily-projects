@@ -82,6 +82,10 @@ export function validate(f: OrderForm): Issue[] {
   if (o !== null && d !== null && d < o) {
     issues.push({ level: 'error', field: 'deliveryDate', message: '受領期日が委託日より前になっています' });
   }
+  const ins = f.inspects ? parseDate(f.inspectionDate) : null;
+  if (d !== null && ins !== null && ins < d) {
+    issues.push({ level: 'warn', field: 'inspectionDate', message: '検査完了日が受領(提供)期日より前になっています。日付をご確認ください' });
+  }
   if (d !== null && p !== null) {
     if (p < d) issues.push({ level: 'warn', field: 'paymentDate', message: '支払期日が受領期日より前です(前払いの場合は問題ありません)' });
     const max = maxPaymentDate(f.deliveryDate)!;
@@ -100,21 +104,24 @@ export function validate(f: OrderForm): Issue[] {
 
 export const hasErrors = (issues: Issue[]) => issues.some(i => i.level === 'error');
 
+const or = (v: string) => (v.trim() ? v : '【未入力】');
+const orDate = (v: string) => (v ? toJapaneseDate(v) : '【未入力】');
+
 /** 発注書のプレーンテキストを生成 */
 export function renderText(f: OrderForm): string {
   const lines = [
     '発 注 書(取引条件の明示)',
     '',
-    `発注者(業務委託事業者): ${f.clientName}`,
-    `受注者(フリーランス)  : ${f.freelancerName} 殿`,
+    `発注者(業務委託事業者): ${or(f.clientName)}`,
+    `受注者(フリーランス)  : ${or(f.freelancerName)} 殿`,
     '',
-    `業務委託をした日: ${toJapaneseDate(f.orderDate)}`,
-    `業務の内容      : ${f.content}`,
-    `受領(提供)期日  : ${toJapaneseDate(f.deliveryDate)}`,
+    `業務委託をした日: ${orDate(f.orderDate)}`,
+    `業務の内容      : ${or(f.content)}`,
+    `受領(提供)期日  : ${orDate(f.deliveryDate)}`,
   ];
   if (f.deliveryPlace.trim()) lines.push(`受領(提供)場所  : ${f.deliveryPlace}`);
-  if (f.inspects) lines.push(`検査完了日      : ${toJapaneseDate(f.inspectionDate)}`);
-  lines.push(`報酬の額        : ${f.amount}`, `支払期日        : ${toJapaneseDate(f.paymentDate)}`);
+  if (f.inspects) lines.push(`検査完了日      : ${orDate(f.inspectionDate)}`);
+  lines.push(`報酬の額        : ${or(f.amount)}`, `支払期日        : ${orDate(f.paymentDate)}`);
   if (f.paymentMethod.trim()) lines.push(`支払方法        : ${f.paymentMethod}`);
   lines.push('', '※本書面は取引条件の明示を目的とした書面です。');
   return lines.join('\n');
