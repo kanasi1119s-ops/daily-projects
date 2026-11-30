@@ -34,6 +34,7 @@ describe('generate', () => {
     expect(t).not.toContain('child-benefit-in'); expect(t).not.toContain('school-in');
   });
 });
+describe('move-out', () => { it('is legal-flagged only when moving between cities', () => { expect(generate(base).find(x => x.id === 'move-out')!.legal).toBe(true); }); });
 describe('ics', () => {
   it('is well-formed with CRLF and escapes', () => {
     const s = buildIcs(generate(base), new Date('2027-01-01T00:00:00Z'));

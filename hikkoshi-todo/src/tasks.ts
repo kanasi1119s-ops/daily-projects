@@ -41,7 +41,7 @@ const DEFS: Def[] = [
   { id: 'work-notice', title: '勤務先へ住所変更・通勤経路の届出', detail: '通勤手当の変更、社会保険の住所変更は会社経由が一般的。', place: '勤務先', offset: -21, phase: 'before', when: i => i.worker },
   { id: 'school-out', title: '在学証明書・教科書給与証明書を受け取る（転校）', detail: '通う学校へ転校の連絡。転出届後に就学関係書類を受け取る流れが一般的。', place: '在学中の学校', offset: -14, phase: 'before', needsCheck: true, when: i => i.school && moved(i) },
   { id: 'utilities', title: '電気・ガス・水道の停止／開始を連絡', detail: 'ガスの開栓は立ち会いが必要。希望日は早めに予約。', place: '各事業者', offset: -14, phase: 'before', when: () => true },
-  { id: 'move-out', title: '転出届を出す（転出証明書の受け取り）', detail: '引越し予定日の14日前から可能。マイナンバーカードがあれば、転入予定の届出（オンライン）で転出証明書が不要になる場合あり。', place: '旧住所の市区町村', offset: -7, phase: 'before', legal: false, needsCheck: true, when: moved },
+  { id: 'move-out', title: '転出届を出す（転出証明書の受け取り）', detail: '引越し予定日の14日前から可能。マイナンバーカードがあれば、転入予定の届出（オンライン）で転出証明書が不要になる場合あり。', place: '旧住所の市区町村', offset: -7, phase: 'before', legal: true, needsCheck: true, when: moved },
   { id: 'nhi-out', title: '国民健康保険の資格喪失届', detail: '転出届と同時に手続き。保険証・マイナ保険証関連の返却方法を確認。', place: '旧住所の市区町村', offset: -7, phase: 'before', needsCheck: true, when: i => i.selfEmployed && moved(i) },
   { id: 'child-benefit-out', title: '児童手当の受給事由消滅届の確認', detail: '転出時に手続きが必要な場合あり。転入先での認定請求は転出予定日の翌日から15日以内。', place: '旧住所の市区町村', offset: -7, phase: 'before', needsCheck: true, when: i => i.kids && moved(i) },
   { id: 'post', title: '郵便局へ転居届（郵便物の転送）', detail: 'オンライン（e転居）で可。転送は届出から1年間。', place: '日本郵便', offset: -7, phase: 'before', when: () => true },

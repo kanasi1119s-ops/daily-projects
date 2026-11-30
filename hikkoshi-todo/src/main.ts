@@ -62,7 +62,7 @@ function card(t: Task, isDone: boolean, today: string): HTMLElement {
   cb.setAttribute('aria-label', t.title + ' を完了にする');
   cb.addEventListener('change', () => {
     const s = new Set(state.done); cb.checked ? s.add(t.id) : s.delete(t.id);
-    state.done = [...s]; save(); render();
+    state.done = [...s]; save(); render(); document.getElementById('c-' + t.id)?.focus();
   });
   const body = document.createElement('div');
   const title = document.createElement('div'); title.className = 't'; title.textContent = t.title;
