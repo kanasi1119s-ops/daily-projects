@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>引越し手続きTODOメーカー</title>
+<meta name="description" content="引越し日と条件を選ぶだけで、手続きの期限付きTODOを自動生成。カレンダー登録・印刷に対応。入力内容はブラウザ内だけで処理されます。">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<header><h1>引越し手続きTODOメーカー</h1>
+<p>引越し日と状況を選ぶと、期限つきのTODOを自動で並べます。入力内容はこのブラウザの外には送信されません。</p></header>
+<noscript><p>このツールの利用にはJavaScriptが必要です。</p></noscript>
+<main>
+<section aria-labelledby="f"><h2 id="f">あなたの引越し</h2>
+<form id="form">
+<label>引越し日<input type="date" name="moveDate" required></label>
+<label>住所の移動
+<select name="moveType">
+<option value="same-city">同じ市区町村内</option>
+<option value="same-pref">同じ都道府県内の別の市区町村</option>
+<option value="other-pref">別の都道府県へ</option>
+</select></label>
+<fieldset><legend>当てはまるものにチェック</legend>
+<label class="chk"><input type="checkbox" name="rental"> 賃貸住宅に住んでいる</label>
+<label class="chk"><input type="checkbox" name="worker"> 会社員・公務員（勤務先あり）</label>
+<label class="chk"><input type="checkbox" name="selfEmployed"> 国民健康保険・国民年金（第1号）に加入</label>
+<label class="chk"><input type="checkbox" name="kids"> 児童手当の対象の子がいる</label>
+<label class="chk"><input type="checkbox" name="school"> 小・中学校に通う子がいる</label>
+<label class="chk"><input type="checkbox" name="infant"> 乳幼児（医療証・予防接種）</label>
+<label class="chk"><input type="checkbox" name="car"> 自動車を持っている</label>
+<label class="chk"><input type="checkbox" name="bike"> 原付・バイクを持っている</label>
+<label class="chk"><input type="checkbox" name="dog"> 犬を飼っている</label>
+<label class="chk"><input type="checkbox" name="mynumber"> マイナンバーカードを持っている</label>
+</fieldset>
+</form></section>
+<section aria-labelledby="r"><h2 id="r">TODO <span id="progress" aria-live="polite"></span></h2>
+<div class="actions">
+<button type="button" id="ics">カレンダー(.ics)に書き出す</button>
+<button type="button" id="copy">テキストをコピー</button>
+<button type="button" id="print">印刷</button>
+<button type="button" id="reset">チェックをリセット</button>
+</div>
+<p id="msg" role="status"></p>
+<div id="list"></div></section>
+</main>
+<footer><p><strong>ご注意：</strong>期限は法令や一般的な運用に基づく目安です。手続きの要否・期限・必要書類は自治体や契約内容により異なります。「要確認」マークの項目は、必ずお住まいの自治体・事業者の案内でご確認ください。法律上の助言ではありません。</p>
+<p>入力内容・チェック状態はこのブラウザ（localStorage）にのみ保存されます。</p></footer>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
