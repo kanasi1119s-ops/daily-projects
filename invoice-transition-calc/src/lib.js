@@ -46,7 +46,9 @@
    */
   function calcItem(item, opts) {
     opts = opts || {};
-    var gross = Math.floor(Number(item.gross));
+    var rawGross = Number(item.gross);
+    if (!Number.isInteger(rawGross) || rawGross < 0 || rawGross > 1e12) return { error: '税込金額は0〜1兆円の整数(円)で入力してください' };
+    var gross = rawGross;
     var tax = taxFromGross(gross, Number(item.taxRate));
     if (isNaN(tax)) return { error: '金額(0以上の数値)または税率が不正です' };
     if (!isValidDate(item.date)) return { error: '取引日を正しく入力してください' };

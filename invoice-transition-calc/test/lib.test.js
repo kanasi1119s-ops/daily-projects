@@ -72,3 +72,10 @@ test('CSV: 数式注入の無害化とエスケープ', () => {
   const csv = C.toCsv(items, C.calcAll(items, {}));
   assert.ok(csv.includes("'=cmd|x")); assert.ok(csv.includes('"a,""b"""'));
 });
+test('金額の検証: 小数・巨大値・負数はエラー', () => {
+  const base = { taxRate: 10, date: '2026-12-02', supplier: 'exempt' };
+  assert.ok(C.calcItem({ ...base, gross: 1234.9 }).error);
+  assert.ok(C.calcItem({ ...base, gross: 1e13 }).error);
+  assert.ok(C.calcItem({ ...base, gross: -1 }).error);
+  assert.strictEqual(C.calcItem({ ...base, gross: 0 }).lost, 0);
+});
