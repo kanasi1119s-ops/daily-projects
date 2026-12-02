@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>インボイス経過措置コスト計算機</title>
+<meta name="description" content="免税事業者との取引で控除できなくなる消費税を、経過措置の期間別(80%→70%→50%→30%)に試算。ブラウザ内で完結し、入力データは送信されません。">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header>
+  <h1>インボイス経過措置コスト計算機</h1>
+  <p class="lead">免税事業者などインボイス未登録の取引先に支払うとき、<strong>控除できない消費税</strong>がいくらになるかを試算します。入力内容はこの端末のブラウザ内だけで処理され、外部へ送信されません。</p>
+</header>
+<main>
+  <section aria-labelledby="h-items">
+    <h2 id="h-items">1. 取引を入力</h2>
+    <label class="check"><input type="checkbox" id="small"> 少額特例の対象事業者である(基準期間の課税売上高1億円以下など。要確認)</label>
+    <label class="check"><input type="checkbox" id="simple"> 簡易課税または2割特例を選択している(この場合、仕入税額控除の計算対象外)</label>
+    <div id="simple-note" class="warn" hidden>簡易課税・2割特例では実際の仕入れ消費税を控除する計算を行わないため、この試算の「控除不可額」は実際の納税額に影響しません。</div>
+    <div class="table-wrap">
+    <table id="items">
+      <thead><tr><th>摘要</th><th>取引日</th><th>税込金額(円)</th><th>税率</th><th>取引先</th><th><span class="sr">操作</span></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+    <div class="actions">
+      <button type="button" id="add">+ 行を追加</button>
+      <button type="button" id="clear" class="secondary">全消去</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-res" aria-live="polite">
+    <h2 id="h-res">2. 試算結果</h2>
+    <p id="skip-note" class="warn" hidden>税込金額が未入力の行は集計から除外しています。</p>
+    <div id="summary" class="cards"></div>
+    <div class="table-wrap"><table id="detail"><thead><tr><th>摘要</th><th>消費税額</th><th>控除額</th><th>控除不可額</th><th>根拠</th></tr></thead><tbody></tbody></table></div>
+    <h3>今後の見通し(同じ取引が各期間に発生した場合)</h3>
+    <div class="table-wrap"><table id="scenario"><thead><tr><th>期間</th><th>控除額</th><th>控除不可額</th></tr></thead><tbody></tbody></table></div>
+    <h3>実質負担を揃えるための参考単価</h3>
+    <p class="note">登録事業者と実質負担を同額にするための税込額(参考)です。価格の変更は双方の合意が前提で、一方的な減額要請は独占禁止法・下請法上の問題となる場合があります。</p>
+    <div class="table-wrap"><table id="be"><thead><tr><th>摘要</th><th>現在の税込額</th><th>参考税込額</th></tr></thead><tbody></tbody></table></div>
+    <div class="actions"><button type="button" id="csv" class="secondary">CSVで保存</button></div>
+  </section>
+
+  <section aria-labelledby="h-reg">
+    <h2 id="h-reg">登録番号の形式チェック</h2>
+    <label for="reg">適格請求書発行事業者の登録番号(T + 13桁)</label>
+    <input id="reg" type="text" inputmode="latin" autocomplete="off" placeholder="T1234567890123" maxlength="20">
+    <p id="reg-out" class="result" role="status"></p>
+    <p class="note">形式の確認のみです。登録の有無・失効は<a href="https://www.invoice-kohyo.nta.go.jp/" target="_blank" rel="noopener noreferrer">国税庁 適格請求書発行事業者公表サイト</a>で確認してください。</p>
+  </section>
+</main>
+<footer>
+  <p>本ツールは一般的な情報提供・概算を目的とし、税務上の助言ではありません。制度の最新内容は国税庁の公表資料をご確認のうえ、個別のご判断は税理士等にご相談ください。消費税額は税込金額から切捨てで算出しており、実際の請求書単位の端数処理と差が出る場合があります。</p>
+</footer>
+<script src="src/lib.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

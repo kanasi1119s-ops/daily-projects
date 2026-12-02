@@ -1,0 +1,19 @@
+:root{--bg:#fff;--fg:#1c2330;--muted:#5a6475;--line:#d8dde6;--acc:#1b5fd1;--warn:#fff4d6;--card:#f4f6fa}
+@media (prefers-color-scheme:dark){:root{--bg:#12151b;--fg:#e6e9ef;--muted:#9aa4b5;--line:#2c3340;--acc:#6aa2ff;--warn:#3a3217;--card:#1a1f28}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:960px;padding:16px;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+h1{font-size:1.5rem;margin:.4em 0}h2{font-size:1.2rem;margin-top:2em}h3{font-size:1.05rem;margin-top:1.6em}
+.lead,.note,footer{color:var(--muted)}footer{font-size:.85rem;margin-top:3em;border-top:1px solid var(--line);padding-top:1em}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}#items{min-width:640px}td button{white-space:nowrap}
+th,td{border-bottom:1px solid var(--line);padding:6px;text-align:left;font-size:.92rem}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+input,select,button{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+td input{width:100%;min-width:90px}
+button{background:var(--acc);color:#fff;border-color:var(--acc);cursor:pointer}button.secondary{background:transparent;color:var(--acc)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.actions{margin:12px 0;display:flex;gap:8px}.check{display:block;margin:6px 0}
+.warn{background:var(--warn);padding:8px 12px;border-radius:6px;margin:8px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+.card{background:var(--card);border-radius:10px;padding:12px}.card b{display:block;font-size:1.4rem}
+.err{color:#c0392b}.sr{position:absolute;left:-9999px}.result{min-height:1.7em;font-weight:600}
+@media (max-width:600px){body{padding:12px}}
