@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>インボイスチェッカー｜適格請求書の記載要件を無料でセルフチェック</title>
+<meta name="description" content="適格請求書の記載要件・登録番号の形式・税率ごとの消費税額の端数処理をブラウザ内だけで確認。入力データは外部に送信されません。" />
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+<header>
+  <h1>インボイスチェッカー</h1>
+  <p class="lead">適格請求書（インボイス）の記載漏れ・税額計算の食い違いを、請求書を送る前にセルフチェック。<strong>入力内容はお使いのブラウザ内だけで処理され、外部に送信されません。</strong></p>
+</header>
+<main>
+  <form id="form" autocomplete="off">
+    <section>
+      <h2>基本情報</h2>
+      <div class="row">
+        <label>書類の種類
+          <select id="type">
+            <option value="standard">適格請求書（請求書・納品書など）</option>
+            <option value="simplified">適格簡易請求書（小売・飲食・タクシー等）</option>
+          </select>
+        </label>
+        <label>金額の表示
+          <select id="amountMode">
+            <option value="excl">税抜金額で入力</option>
+            <option value="incl">税込金額で入力</option>
+          </select>
+        </label>
+        <label>端数処理
+          <select id="rounding">
+            <option value="floor">切り捨て</option>
+            <option value="round">四捨五入</option>
+            <option value="ceil">切り上げ</option>
+          </select>
+        </label>
+      </div>
+      <label>発行事業者の氏名または名称<input id="issuerName" type="text" placeholder="例: 株式会社サンプル" /></label>
+      <label>登録番号（T＋13桁）<input id="registrationNumber" type="text" inputmode="text" placeholder="例: T1234567890123" /></label>
+      <label>取引年月日<input id="date" type="date" /></label>
+      <label id="recipientLabel">交付を受ける事業者の氏名または名称<input id="recipientName" type="text" placeholder="例: 株式会社取引先" /></label>
+    </section>
+    <section>
+      <h2>明細</h2>
+      <div id="lines"></div>
+      <button type="button" id="addLine" class="secondary">＋ 明細を追加</button>
+    </section>
+    <section>
+      <h2>請求書に記載されている税額</h2>
+      <p class="hint">請求書に実際に印字されている、税率ごとの消費税額を入力します。</p>
+      <div id="stated"></div>
+    </section>
+    <button type="submit">チェックする</button>
+  </form>
+  <section id="result" aria-live="polite" hidden></section>
+</main>
+<footer>
+  <p>本ツールは入力内容の機械的な確認を行う参考ツールであり、税務・法律上の助言ではありません。実際の登録状況は<a href="https://www.invoice-kohyo.nta.go.jp/" target="_blank" rel="noopener noreferrer">国税庁 適格請求書発行事業者公表サイト</a>でご確認ください。最終的な判断は税理士・税務署等にご相談ください。</p>
+  <p>登録番号の検査用数字の確認は法人番号の仕様に基づきます。個人事業主の番号は対象外です。</p>
+</footer>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

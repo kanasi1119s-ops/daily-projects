@@ -1,0 +1,26 @@
+:root{--bg:#f7f8fa;--fg:#1c2330;--card:#fff;--line:#d6dbe3;--accent:#1f5fbf;--err:#b3261e;--warn:#8a5a00;--ok:#1b6e3c}
+@media (prefers-color-scheme:dark){:root{--bg:#12161d;--fg:#e6e9ef;--card:#1b212b;--line:#343d4c;--accent:#7aa8ff;--err:#ff8a80;--warn:#ffcc66;--ok:#7fd8a0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 16px}
+h1{margin:24px 0 4px;font-size:1.6rem}h2{font-size:1.1rem;margin:0 0 12px}
+.lead{margin-top:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+label{display:block;margin:10px 0;font-size:.9rem;font-weight:600}
+input,select{display:block;width:100%;margin-top:4px;padding:8px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px}
+.line{display:grid;grid-template-columns:1fr;gap:6px;border-top:1px dashed var(--line);padding:10px 0}
+@media(min-width:640px){.line{grid-template-columns:2fr 1fr 90px auto auto;align-items:end}}
+.line label{margin:0}.line .chk{display:flex;gap:6px;align-items:center;font-weight:400}.line .chk input{width:auto;margin:0}
+.stated{display:grid;grid-template-columns:70px 1fr auto;gap:8px;align-items:end;margin:8px 0}
+.stated .chk{display:flex;gap:6px;align-items:center;font-weight:400;margin:0}.stated .chk input{width:auto;margin:0}
+button{font:inherit;padding:10px 20px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+@media(prefers-color-scheme:dark){button{color:#0b1220}}
+button.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+button.remove{background:transparent;color:var(--err);border:1px solid var(--line);padding:6px 10px}
+.hint{font-size:.85rem;opacity:.8;margin-top:0}
+.issue{padding:8px 12px;border-left:4px solid;margin:8px 0;border-radius:4px;background:var(--bg)}
+.issue.error{border-color:var(--err)}.issue.warn{border-color:var(--warn)}.issue.info{border-color:var(--ok)}
+.badge{font-weight:700;margin-right:6px}.error .badge{color:var(--err)}.warn .badge{color:var(--warn)}.info .badge{color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{border-bottom:1px solid var(--line);padding:6px;text-align:right}th:first-child,td:first-child{text-align:left}
+footer{font-size:.8rem;opacity:.85;padding-bottom:32px}
