@@ -106,6 +106,8 @@ export function checkInvoice(input: InvoiceInput): CheckResult {
     if (st?.tax == null) {
       if (std) add('error', 'TAX_MISSING', `${rate}%: 税率ごとの消費税額等が記載されていません（計算値: ${yen(computedTax)}）。`);
       else add('warn', 'TAX_MISSING_SIMPLE', `${rate}%: 消費税額等（または適用税率）の記載を確認してください（計算値: ${yen(computedTax)}）。`);
+    } else if (!Number.isInteger(st.tax)) {
+      add('error', 'TAX_NOT_INTEGER', `${rate}%: 記載の消費税額は整数（円）で入力してください。`);
     } else if (st.tax !== computedTax) {
       add('warn', 'TAX_MISMATCH',
         `${rate}%: 記載の消費税額 ${yen(st.tax)} が計算値 ${yen(computedTax)} と異なります。端数処理を明細ごとに行っていないか確認してください（税率ごとに1回の端数処理が必要）。`);

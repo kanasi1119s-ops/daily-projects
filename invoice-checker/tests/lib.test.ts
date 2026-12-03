@@ -90,4 +90,8 @@ describe('checkInvoice', () => {
     const r = checkInvoice({ ...base, stated: [...base.stated, { rate: 8, tax: 80, subtotalListed: true }] });
     expect(r.issues.some((i) => i.code === 'TAX_WITHOUT_LINES')).toBe(true);
   });
+  it('flags non-integer stated tax', () => {
+    const r = checkInvoice({ ...base, stated: [{ rate: 10, tax: 1000.5, subtotalListed: true }] });
+    expect(r.issues.some((i) => i.code === 'TAX_NOT_INTEGER')).toBe(true);
+  });
 });
