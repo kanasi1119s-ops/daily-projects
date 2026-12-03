@@ -8,7 +8,7 @@ export function applyRounding(value: number, mode: Rounding): number {
 }
 
 /** 税率ごとの合計金額から消費税額を1回だけ端数処理して求める（適格請求書の端数処理は税率ごとに1回）。 */
-export function taxForSubtotal(subtotal: number, rate: Rate, mode: AmountMode, rounding: Rounding): number {
+function rawTax(subtotal: number, rate: Rate, mode: AmountMode, rounding: Rounding): number {
   const num = subtotal * rate;
   const den = mode === 'excl' ? 100 : 100 + rate;
   const q = Math.trunc(num / den);
@@ -21,4 +21,8 @@ export function taxForSubtotal(subtotal: number, rate: Rate, mode: AmountMode, r
   if (rounding === 'ceil') return neg ? q : q + 1;
   // 四捨五入（絶対値で判定し、0から遠ざける方向に丸める）
   return absR * 2 >= den ? q + dir : q;
+}
+
+export function taxForSubtotal(subtotal: number, rate: Rate, mode: AmountMode, rounding: Rounding): number {
+  return rawTax(subtotal, rate, mode, rounding) + 0; // -0 を 0 に正規化
 }
