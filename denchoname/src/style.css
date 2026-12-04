@@ -1,0 +1,14 @@
+:root{--bg:#fff;--fg:#1c2330;--mut:#5b6575;--bd:#d6dbe3;--ac:#1f5fd1;--er:#b3261e;--bad:#fdecea}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--fg:#e8ecf2;--mut:#9aa5b5;--bd:#2c3441;--ac:#6ea0ff;--er:#ff8a80;--bad:#3a1c1a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,"Hiragino Sans","Yu Gothic",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px}h1{margin:0 0 4px}.lead{color:var(--mut)}
+.drop{border:2px dashed var(--bd);border-radius:12px;padding:24px;text-align:center;margin:16px 0}
+button,.btn,select,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:6px 10px}
+button,.btn{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+.primary{background:var(--ac);color:#fff;border-color:var(--ac)}
+.opts{display:grid;gap:8px;margin-bottom:12px}.opts label{display:grid;gap:4px}.chk{display:flex!important;align-items:center;gap:6px}
+.bulk{display:flex;gap:8px;flex-wrap:wrap}small{color:var(--mut)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:820px}th,td{border-bottom:1px solid var(--bd);padding:4px;text-align:left;vertical-align:top}
+td input,td select{width:100%}.o{max-width:160px;word-break:break-all;color:var(--mut)}.n{word-break:break-all;font-family:ui-monospace,monospace;font-size:13px}
+tr.bad{background:var(--bad)}.err{color:var(--er);font-family:system-ui;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.msg{color:var(--ac)}footer{margin-top:32px;color:var(--mut);font-size:13px}
