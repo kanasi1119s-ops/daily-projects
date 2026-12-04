@@ -12,3 +12,4 @@ button,.btn{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
 td input,td select{width:100%}.o{max-width:160px;word-break:break-all;color:var(--mut)}.n{word-break:break-all;font-family:ui-monospace,monospace;font-size:13px}
 tr.bad{background:var(--bad)}.err{color:var(--er);font-family:system-ui;font-size:12px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.msg{color:var(--ac)}footer{margin-top:32px;color:var(--mut);font-size:13px}
+td select{min-width:92px}

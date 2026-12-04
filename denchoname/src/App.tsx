@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
-import { buildAll, DEFAULT_OPTIONS, DOC_TYPES, type Options, type Row } from './lib/filename'
+import { buildAll, DEFAULT_OPTIONS, DOC_TYPES, templateWarnings, type Options, type Row } from './lib/filename'
 import { guessFromName } from './lib/normalize'
 import { indexCsv } from './lib/csv'
 import { makeZip } from './lib/zip'
@@ -26,6 +26,7 @@ export default function App() {
   const [bulk, setBulk] = useState({ partner: '', docType: '請求書' })
 
   const built = useMemo(() => buildAll(rows, opts), [rows, opts])
+  const warns = templateWarnings(opts.template)
   const errCount = built.filter((b) => b.errors.length).length
 
   function addFiles(list: FileList | File[]) {
@@ -87,6 +88,7 @@ export default function App() {
               <input value={opts.template} onChange={(e) => setOpts({ ...opts, template: e.target.value })} />
             </label>
             <small>使えるタグ: {'{date} {partner} {amount} {type} {note}'}</small>
+            {warns.map((w) => <small key={w} className="err">{w}</small>)}
             <label className="chk"><input type="checkbox" checked={opts.stripCorp} onChange={(e) => setOpts({ ...opts, stripCorp: e.target.checked })} />「株式会社」等を除去</label>
             <div className="bulk">
               <input placeholder="取引先を全行に適用" value={bulk.partner} onChange={(e) => setBulk({ ...bulk, partner: e.target.value })} />
