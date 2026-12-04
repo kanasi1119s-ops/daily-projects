@@ -1,0 +1,20 @@
+name: Deploy Pages
+on: { push: { branches: [main] }, workflow_dispatch: {} }
+permissions: { contents: read, pages: write, id-token: write }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: denchoname } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: denchoname/package-lock.json }
+      - run: npm ci && npm test && npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: denchoname/dist }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: { name: github-pages }
+    steps:
+      - uses: actions/deploy-pages@v4

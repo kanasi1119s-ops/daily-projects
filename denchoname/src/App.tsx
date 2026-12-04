@@ -88,7 +88,7 @@ export default function App() {
               <input value={opts.template} onChange={(e) => setOpts({ ...opts, template: e.target.value })} />
             </label>
             <small>使えるタグ: {'{date} {partner} {amount} {type} {note}'}</small>
-            {warns.map((w) => <small key={w} className="err">{w}</small>)}
+            {warns.length > 0 && <small className="err">⚠ テンプレートに{warns.map((w) => w.replace('テンプレートに', '').replace('のタグがありません(検索要件を満たさない可能性)', '')).join('・')}のタグがありません(検索要件を満たさない可能性)</small>}
             <label className="chk"><input type="checkbox" checked={opts.stripCorp} onChange={(e) => setOpts({ ...opts, stripCorp: e.target.checked })} />「株式会社」等を除去</label>
             <div className="bulk">
               <input placeholder="取引先を全行に適用" value={bulk.partner} onChange={(e) => setBulk({ ...bulk, partner: e.target.value })} />
