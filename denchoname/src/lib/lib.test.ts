@@ -65,6 +65,10 @@ describe('csv/zip', () => {
     expect(c).toContain("'=cmd")
     expect(c.startsWith('﻿')).toBe(true)
   })
+  it('index uses normalized date/amount', () => {
+    const c = indexCsv([row({ date: '令和8年12月4日', amount: '¥5,000' })], ['x.pdf'])
+    expect(c).toContain('20261204,5000,')
+  })
   it('crc32 known value', () => {
     expect(crc32(new TextEncoder().encode('123456789'))).toBe(0xcbf43926)
   })
