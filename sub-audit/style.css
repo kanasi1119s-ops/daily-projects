@@ -1,0 +1,18 @@
+:root{--bg:#f6f7fb;--fg:#1b1f2a;--card:#fff;--ac:#3b5bdb;--mut:#6b7280;--bd:#e3e6ee;--dg:#c92a2a}
+@media (prefers-color-scheme:dark){:root{--bg:#12141b;--fg:#e8eaf0;--card:#1c1f2a;--ac:#8ea2ff;--mut:#9aa1b2;--bd:#2c3140;--dg:#ff8787}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 16px}h1{margin:24px 0 0}h1 small{font-size:.5em;color:var(--mut)}
+.lead,footer{color:var(--mut);font-size:.9rem}h2{font-size:1.1rem;margin:28px 0 8px}h2 small{color:var(--mut);font-weight:400}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}.card span{display:block;color:var(--mut);font-size:.8rem}.card strong{font-size:1.3rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+label{display:flex;flex-direction:column;font-size:.85rem;color:var(--mut);gap:4px}.wide{grid-column:1/-1}
+input,select{font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);min-width:0}
+button,.btn{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:var(--ac);color:#fff;cursor:pointer}
+@media (prefers-color-scheme:dark){button,.btn{color:#12141b}}
+button.danger{background:var(--dg)}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:6px}.list li{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.list li .meta{color:var(--mut);font-size:.8rem}.list li.paused{opacity:.55}.acts{display:flex;gap:6px}.acts button{padding:4px 10px;font-size:.8rem}
+.errors{color:var(--dg);grid-column:1/-1;margin:0;padding-left:1.2em}.errors:empty{display:none}
+.empty{color:var(--mut)}
+@media (max-width:520px){form{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr 1fr}.card strong{font-size:1.05rem}}

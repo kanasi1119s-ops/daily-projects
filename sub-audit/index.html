@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'">
+<title>SubAudit - サブスク棚卸し</title>
+<meta name="description" content="ログイン不要・データは端末内だけ。サブスクの合計額と見直し候補をひと目で確認。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>SubAudit <small>サブスク棚卸し</small></h1>
+<p class="lead">データはこのブラウザ内にだけ保存されます。サーバーへは送信しません。</p></header>
+<main>
+<section class="cards" aria-label="サマリー">
+  <div class="card"><span>月額合計</span><strong id="sum-month">¥0</strong></div>
+  <div class="card"><span>年額換算</span><strong id="sum-year">¥0</strong></div>
+  <div class="card"><span>契約数</span><strong id="sum-count">0</strong></div>
+</section>
+
+<section><h2>サブスクを追加</h2>
+<form id="form" novalidate>
+  <input type="hidden" id="f-id">
+  <label>サービス名<input id="f-name" required maxlength="100"></label>
+  <label>金額(円)<input id="f-amount" type="number" min="0" step="1" required></label>
+  <label>周期<select id="f-cycle"></select></label>
+  <label>次回請求日<input id="f-date" type="date"></label>
+  <label>カテゴリ<select id="f-category"></select></label>
+  <label>利用頻度<select id="f-usage">
+    <option value="1">1 ほぼ使わない</option><option value="2">2 たまに</option>
+    <option value="3" selected>3 ときどき</option><option value="4">4 よく使う</option><option value="5">5 毎日</option></select></label>
+  <label class="wide">メモ(解約URLなど)<input id="f-note" maxlength="300"></label>
+  <div class="wide row"><button type="submit" id="f-submit">追加</button><button type="button" id="f-cancel" hidden>編集をやめる</button></div>
+  <ul id="errors" class="errors" role="alert"></ul>
+</form></section>
+
+<section><h2>今後30日の更新</h2><ul id="upcoming" class="list"></ul></section>
+<section><h2>見直し候補 <small>(利用頻度が低い順に費用が大きいもの)</small></h2><ul id="review" class="list"></ul></section>
+<section><h2>カテゴリ別(月額)</h2><ul id="bycat" class="list"></ul></section>
+
+<section><h2>一覧</h2><ul id="list" class="list"></ul>
+<div class="row">
+  <button id="btn-csv">CSV書き出し</button>
+  <label class="btn">CSV取り込み<input id="file-csv" type="file" accept=".csv,text/csv" hidden></label>
+  <button id="btn-ics">カレンダー(.ics)書き出し</button>
+  <button id="btn-clear" class="danger">全削除</button>
+</div>
+<p id="msg" role="status"></p></section>
+</main>
+<footer><p>金額は目安です。実際の請求額は各サービスでご確認ください。本ツールは節約額や効果を保証しません。</p></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

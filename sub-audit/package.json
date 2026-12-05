@@ -1,0 +1,12 @@
+{
+  "name": "sub-audit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ブラウザ完結のサブスク棚卸しツール",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs"
+  }
+}
