@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2割特例終了 消費税シミュレーター</title>
+<meta name="description" content="フリーランス・個人事業主向け。本則・簡易・2割・3割特例の消費税納付額をブラウザ内で概算比較。入力データは送信されません。">
+<style>
+:root{--bg:#f7f8fa;--fg:#1b1f24;--card:#fff;--ac:#0b6bcb;--mut:#5b6672;--ok:#0a7d3b;--bd:#d9dee4}
+@media(prefers-color-scheme:dark){:root{--bg:#14171a;--fg:#e8ecf0;--card:#1e2328;--ac:#5aa7ff;--mut:#9aa6b2;--ok:#4cd07f;--bd:#333b44}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}h1{font-size:1.4rem}.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin:12px 0}
+label{display:block;font-weight:600;margin-top:12px}input,select{width:100%;font-size:1rem;padding:10px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg)}
+small,.note{color:var(--mut);font-size:.85rem}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--bd);text-align:left}td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.best{background:color-mix(in srgb,var(--ok) 15%,transparent);font-weight:700}tr.na{opacity:.5}.err{color:#c62828;font-weight:600}
+button{font-size:1rem;padding:12px 20px;border:0;border-radius:6px;background:var(--ac);color:#fff;margin-top:16px;cursor:pointer}
+</style></head><body><main>
+<h1>2割特例終了 消費税シミュレーター</h1>
+<p class="note">個人事業主・フリーランス向けの概算ツールです。入力値はブラウザ内でのみ計算され、送信・保存されません。</p>
+<form id="f" class="card" novalidate>
+<label for="sales">年間の課税売上（税込・円）</label><input id="sales" type="number" inputmode="numeric" min="0" step="1" value="12000000">
+<label for="purchases">年間の課税仕入・経費（税込・円）</label><input id="purchases" type="number" inputmode="numeric" min="0" step="1" value="2000000">
+<small>消費税がかからない経費（給与・地代の一部・保険料など）は含めないでください。</small>
+<label for="category">事業区分（簡易課税）</label>
+<select id="category"><option value="1">第1種 卸売業 (90%)</option><option value="2">第2種 小売業 (80%)</option><option value="3">第3種 製造業等 (70%)</option><option value="4">第4種 その他 (60%)</option><option value="5" selected>第5種 サービス業・IT・ライター等 (50%)</option><option value="6">第6種 不動産業 (40%)</option></select>
+<label for="period">対象の課税期間</label>
+<select id="period"><option value="y2026">2026年分以前（2割特例の対象期間）</option><option value="y2027_28">2027〜2028年分</option><option value="y2029">2029年分以降</option></select>
+<label for="ratio">仕入のうち適格請求書がある割合（%）</label><input id="ratio" type="number" inputmode="numeric" min="0" max="100" step="1" value="100">
+<label for="base">基準期間（2年前）の課税売上（税込・円・空欄なら上記売上）</label><input id="base" type="number" inputmode="numeric" min="0" step="1">
+<button type="submit">比較する</button>
+</form>
+<p id="err" class="err" role="alert"></p>
+<section id="res" class="card" hidden aria-live="polite">
+<h2 style="font-size:1.1rem;margin-top:0">納付額の概算比較</h2><table><thead><tr><th>方式</th><th style="text-align:right">納付額</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="sum"></p><p id="warn" class="note"></p>
+</section>
+<section class="card note"><strong>ご注意（必ずお読みください）</strong>
+<ul><li>本ツールは一般的な情報提供を目的とした概算であり、税務相談・申告書作成ではありません。最終判断は税理士または税務署でご確認ください。</li>
+<li>標準税率10%のみ対応（軽減税率・課税売上割合・端数処理の細則は未対応）。</li>
+<li>2割特例は2026年9月30日の属する課税期間まで、3割特例は個人事業主の経過措置として設定していますが、制度は変更され得ます。最新は<a href="https://www.nta.go.jp/" rel="noopener">国税庁</a>の情報をご確認ください。</li>
+<li>簡易課税は事前の届出が必要で、2年間の継続適用などの制約があります。</li></ul></section>
+</main>
+<script src="src/calc.js"></script>
+<script src="src/app.js"></script></body></html>
