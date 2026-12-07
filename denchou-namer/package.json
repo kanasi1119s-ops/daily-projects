@@ -1,0 +1,12 @@
+{
+  "name": "denchou-namer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "電子取引データを電帳法の検索要件(日付・取引先・金額)に沿ってリネームし、索引CSVを出力するブラウザ完結ツール",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電帳ファイル名ツール</title>
+<meta name="description" content="請求書・領収書のPDFを「日付_取引先_金額」の名前に整えて索引CSVとZIPで保存。ファイルは端末の外に送信されません。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>電帳ファイル名ツール</h1>
+  <p class="lead">受け取った請求書・領収書を <code>日付_取引先_金額_種別.拡張子</code> に統一し、索引CSVと一緒にZIPで保存します。</p>
+  <p class="privacy">🔒 ファイルはブラウザ内だけで処理され、外部へ送信されません。</p>
+</header>
+<main>
+  <section id="drop" tabindex="0" role="button" aria-label="ファイルを選択またはドロップ">
+    <p>ここにファイルをドロップ、またはクリックして選択</p>
+    <input id="picker" type="file" multiple hidden>
+  </section>
+  <div id="bulk" hidden>
+    <label>一括: 書類種別
+      <select id="bulkKind"></select>
+    </label>
+    <button id="applyKind" type="button">全行に適用</button>
+    <button id="clear" type="button" class="ghost">全て削除</button>
+  </div>
+  <div class="tablewrap">
+  <table id="grid" hidden>
+    <thead><tr><th>元ファイル名</th><th>取引年月日</th><th>取引先</th><th>金額(円)</th><th>種別</th><th>新しい名前</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+  <p id="summary" role="status"></p>
+  <div class="actions">
+    <button id="dlZip" type="button" disabled>ZIPでダウンロード(リネーム済み+索引CSV)</button>
+    <button id="dlCsv" type="button" class="ghost" disabled>索引CSVのみ</button>
+  </div>
+</main>
+<footer>
+  <p>日付は <code>2026-12-07</code> / <code>20261207</code> / <code>令和8年12月7日</code> / <code>R8.12.7</code> 形式に対応。</p>
+  <p class="note">本ツールは入力内容に基づく名前付けの補助です。電子帳簿保存法の要件適合を保証するものではありません。実際の保存要件は国税庁の資料や税理士にご確認ください。</p>
+</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
