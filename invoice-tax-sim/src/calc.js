@@ -19,9 +19,13 @@ export const SPECIAL = {
   thirtyPercent: { label: "3割特例（要確認）", payRatio: 0.30 },
 };
 
+const MAX_AMOUNT = 1e13; // 10兆円（入力の上限）
+
 function num(v, name) {
+  const bad = () => new RangeError(`${name} は0以上${MAX_AMOUNT.toLocaleString("ja-JP")}以下の数値で入力してください`);
+  if (typeof v === "boolean" || v === null || (typeof v === "string" && v.trim() === "")) throw bad();
   const n = Number(v);
-  if (!Number.isFinite(n) || n < 0) throw new RangeError(`${name} は0以上の数値で入力してください`);
+  if (!Number.isFinite(n) || n < 0 || n > MAX_AMOUNT) throw bad();
   return n;
 }
 

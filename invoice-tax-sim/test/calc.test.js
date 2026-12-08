@@ -30,3 +30,7 @@ test("3割特例は includeThirty のときのみ", () => {
   assert.equal(compare({ sales10: 100 }).methods.some((m) => m.key === "thirty"), false);
   assert.equal(compare({ sales10: 100 }, { includeThirty: true }).methods.some((m) => m.key === "thirty"), true);
 });
+test("上限超え・boolean・null・空白文字列は拒否", () => {
+  for (const v of [1e308, 1e14, true, null, "  "]) assert.throws(() => compare({ sales10: v }), RangeError);
+});
+test("省略(undefined)は0扱い", () => assert.equal(compare({}).sales, 0));
