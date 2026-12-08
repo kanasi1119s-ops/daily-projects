@@ -1,0 +1,13 @@
+{
+  "name": "invoice-tax-sim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "消費税の納税額比較シミュレータ＋適格請求書チェッカー（ブラウザ内完結）",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "node server.js",
+    "build": "node build.js"
+  },
+  "license": "MIT"
+}
