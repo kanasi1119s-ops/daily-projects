@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>フリーランス取引条件明示書ジェネレーター</title>
+<meta name="description" content="フリーランス新法（第3条）で求められる取引条件の明示事項を、フォーム入力から書面に整えるブラウザ完結ツール。入力内容は送信されません。">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header>
+  <h1>取引条件明示書ジェネレーター</h1>
+  <p class="sub">フリーランス新法の明示事項をフォームから書面化。入力内容はブラウザ内だけで処理され、サーバーへ送信されません。</p>
+</header>
+<main>
+  <form id="form" novalidate>
+    <fieldset><legend>当事者</legend>
+      <label>発注者（業務委託事業者）の名称 <input name="clientName" required></label>
+      <label>発注者の連絡先（任意） <input name="clientContact"></label>
+      <label>受注者（特定受託事業者）の名称 <input name="freelancerName" required></label>
+      <label>受注者の連絡先（任意） <input name="freelancerContact"></label>
+    </fieldset>
+    <fieldset><legend>業務内容・期日</legend>
+      <label>業務委託をした日 <input type="date" name="contractDate" required></label>
+      <label>給付（業務）の内容 <textarea name="description" rows="3" required></textarea></label>
+      <label>給付を受領する期日（納期） <input type="date" name="deliveryDate" required></label>
+      <label>給付を受領する場所・納品方法 <input name="deliveryPlace" required placeholder="例: メールでデータ納品"></label>
+      <label>検査
+        <select name="inspection"><option value="no">行わない</option><option value="yes">行う</option></select></label>
+      <label id="inspectionDateRow" hidden>検査完了日 <input type="date" name="inspectionDate"></label>
+    </fieldset>
+    <fieldset><legend>報酬</legend>
+      <label>報酬の決め方
+        <select name="amountMode"><option value="fixed">金額が確定している</option><option value="calc">算定方法で定める</option></select></label>
+      <label id="amountRow">報酬の額（円） <input type="number" name="amount" min="0" step="1"></label>
+      <label id="taxRow">消費税
+        <select name="taxMode"><option value="excl">税別</option><option value="incl">税込</option></select></label>
+      <label id="calcRow" hidden>具体的な算定方法 <textarea name="amountCalc" rows="2" placeholder="例: 単価3,000円×作業時間"></textarea></label>
+      <label>報酬の支払期日 <input type="date" name="paymentDate" required></label>
+      <label>支払方法
+        <select name="paymentMethod"><option value="bank">銀行振込</option><option value="other">現金以外のその他</option></select></label>
+      <label id="pmOtherRow" hidden>その他の支払方法 <input name="paymentMethodOther"></label>
+    </fieldset>
+    <fieldset><legend>その他</legend>
+      <label>特記事項（任意） <textarea name="notes" rows="2"></textarea></label>
+    </fieldset>
+  </form>
+  <section aria-live="polite">
+    <div id="messages"></div>
+    <h2>プレビュー</h2>
+    <pre id="preview"></pre>
+    <div class="actions">
+      <button type="button" id="copy">コピー</button>
+      <button type="button" id="download">テキスト保存</button>
+      <button type="button" id="print">印刷</button>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>本ツールは書面作成の補助であり、法的助言ではありません。取引内容によっては追加の記載が必要な場合があります。公正取引委員会・厚生労働省の公表資料や専門家にご確認ください。</p>
+  <p>「報酬の支払期日」は、給付を受領した日から60日以内で設定する必要があります。</p>
+</footer>
+<script src="src/lib.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
