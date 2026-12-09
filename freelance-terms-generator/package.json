@@ -1,1 +1,1 @@
-{ "name": "freelance-terms-generator", "version": "0.1.0", "private": true, "scripts": { "test": "node --test test/" }, "license": "UNLICENSED" }
+{ "name": "freelance-terms-generator", "version": "0.1.0", "private": true, "scripts": { "test": "node --test test/lib.test.js" }, "license": "UNLICENSED" }
