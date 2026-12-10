@@ -44,6 +44,11 @@ describe("order", () => {
     expect(e.length).toBe(3);
   });
   it("delivery before order date", () => expect(validateOrder({ ...base, deliveryDate: "2026-03-01" })).toContain("受領日が業務委託をした日より前になっています"));
+  it("fullwidth fee ok, zero ng", () => {
+    expect(validateOrder({ ...base, fee: "１０，０００円" })).toEqual([]);
+    expect(validateOrder({ ...base, fee: "0" }).length).toBe(1);
+  });
+  it("inspection before delivery", () => expect(validateOrder({ ...base, inspection: true, inspectionDate: "2026-04-01" })).toContain("検査完了日が受領日より前になっています"));
   it("render", () => expect(renderOrder(base)).toContain("100,000円(税込)"));
 });
 describe("checklist", () => { it("score", () => expect(score(PROHIBITED, new Set(["p1"])).done).toBe(1)); });

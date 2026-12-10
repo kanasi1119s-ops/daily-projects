@@ -21,7 +21,7 @@ function renderTabs() {
 function show() { renderTabs(); ({ order: viewOrder, pay: viewPay, judge: viewJudge, self: viewSelf } as Record<string, () => void>)[current](); }
 
 function viewOrder() {
-  app.innerHTML = `<div class="card"><h2>取引条件明示書メーカー</h2>
+  app.innerHTML = `<div class="card noprint"><h2>取引条件明示書メーカー</h2>
   <label for="clientName">発注事業者の名称</label><input id="clientName">
   <label for="freelancerName">受注者(フリーランス)の名称</label><input id="freelancerName">
   <div class="row"><div><label for="orderDate">業務委託をした日</label><input id="orderDate" type="date"></div>
@@ -35,7 +35,7 @@ function viewOrder() {
   <label for="dueDate">報酬の支払期日</label><input id="dueDate" type="date">
   <label for="payMethod">支払方法</label><select id="payMethod">${[...["銀行振込","現金","口座振替"], "その他(現金以外)"].map((m) => `<option>${m}</option>`).join("")}</select>
   <div id="nc" hidden><label for="nonCashDetail">現金以外の支払方法の内容</label><input id="nonCashDetail"></div>
-  <button class="primary" id="gen">明示書を作成</button></div><div id="out"></div>`;
+  <button class="primary" id="gen">明示書を作成</button></div><div id="out" aria-live="polite"></div>`;
   $("inspection").addEventListener("change", () => { $("insp").hidden = !$<HTMLInputElement>("inspection").checked; });
   $("payMethod").addEventListener("change", () => { $("nc").hidden = CASH_METHODS.includes(val("payMethod")); });
   $("gen").addEventListener("click", () => {

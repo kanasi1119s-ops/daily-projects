@@ -12,5 +12,5 @@ button.primary{background:var(--ac);color:#fff;border:0;padding:10px 16px;border
 table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{border-bottom:1px solid var(--bd);padding:4px 6px;text-align:left}
 pre{white-space:pre-wrap;background:var(--bg);padding:12px;border-radius:6px;border:1px solid var(--bd)}ul{padding-left:1.2em}
 footer{font-size:.8rem;opacity:.7;padding-bottom:30px}
-@media print{nav,header,footer,button{display:none}}
+@media print{.noprint{display:none}nav,header,footer,button{display:none}}
 @media(max-width:520px){.row{flex-direction:column;gap:0}}

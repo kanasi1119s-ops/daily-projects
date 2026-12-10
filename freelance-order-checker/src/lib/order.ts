@@ -1,6 +1,11 @@
 import { checkPayment } from "./payment";
 import { parseDate } from "./date";
 
+/** 全角数字・カンマを正規化して数値文字列にする */
+export function normalizeFee(v: string): string {
+  return v.normalize("NFKC").replace(/[,，\s円]/g, "");
+}
+
 export interface OrderInput {
   clientName: string; freelancerName: string; orderDate: string;
   work: string; deliveryDate: string; place: string;
@@ -21,7 +26,9 @@ export function validateOrder(o: OrderInput): string[] {
   if (!parseDate(o.deliveryDate)) e.push("給付を受領する日(役務提供日)が未入力または不正です");
   if (parseDate(o.orderDate) && parseDate(o.deliveryDate) && o.deliveryDate < o.orderDate) e.push("受領日が業務委託をした日より前になっています");
   if (o.inspection && !parseDate(o.inspectionDate)) e.push("検査完了日が未入力または不正です");
-  if (!/^\d+$/.test(o.fee.replace(/[,，]/g, "").trim())) e.push("報酬額は数字で入力してください(カンマ区切り可。算定方法のみの場合は別途書面で明示してください)");
+  else if (o.inspection && parseDate(o.deliveryDate) && o.inspectionDate < o.deliveryDate) e.push("検査完了日が受領日より前になっています");
+  const fee = normalizeFee(o.fee);
+  if (!/^\d+$/.test(fee) || Number(fee) <= 0) e.push("報酬額は数字で入力してください(カンマ区切り可。算定方法のみの場合は別途書面で明示してください)");
   if (!parseDate(o.dueDate)) e.push("報酬の支払期日が未入力または不正です");
   if (!o.payMethod.trim()) e.push("支払方法が未入力です");
   if (o.payMethod.trim() && !CASH_METHODS.includes(o.payMethod.trim()) && !o.nonCashDetail.trim()) e.push("現金以外の支払方法の場合は、その内容を記載してください");
@@ -34,7 +41,7 @@ export function validateOrder(o: OrderInput): string[] {
 }
 
 export function renderOrder(o: OrderInput): string {
-  const fee = Number(o.fee.replace(/[,，]/g, "")).toLocaleString("ja-JP");
+  const fee = Number(normalizeFee(o.fee)).toLocaleString("ja-JP");
   const lines = [
     "【取引条件明示書(業務委託)】", "",
     `発注事業者: ${o.clientName}`, `受注者(フリーランス): ${o.freelancerName}`,
