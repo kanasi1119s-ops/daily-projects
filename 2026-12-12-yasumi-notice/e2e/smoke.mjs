@@ -1,0 +1,68 @@
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+import { spawn } from 'node:child_process';
+
+const srv = spawn('npx', ['vite', '--port', '5199', '--strictPort'], { stdio: 'ignore' });
+await new Promise((r) => setTimeout(r, 2500));
+const fails = [];
+const check = (c, m) => { if (!c) fails.push(m); console.log(c ? 'PASS' : 'FAIL', m); };
+const browser = await chromium.launch();
+try {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 800 } });
+  await ctx.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const page = await ctx.newPage();
+  const errs = [];
+  page.on('pageerror', (e) => errs.push(String(e)));
+  page.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+  await page.goto('http://localhost:5199/');
+  check((await page.locator('#out').innerText()).includes('必須項目'), '初期表示で案内文');
+  check((await page.locator('#msgs p').count()) === 0, '初期表示でエラーを出さない');
+  await page.selectOption('#preset', 'nenmatsu');
+  check((await page.inputValue('#start')) !== '', 'プリセットで日付が入る');
+  await page.fill('#name', 'サンプル商店');
+  check((await page.locator('.out').count()) === 5, '5媒体の文面が出る');
+  await page.fill('#start', '2026-12-29'); await page.fill('#reopen', '2027-01-04');
+  check((await page.locator('.out pre').first().innerText()).includes('12月29日(火)'), '曜日が正しい');
+  await page.fill('#reopen', '2026-12-20');
+  check((await page.locator('#msgs .err').count()) > 0, '再開日<初日でエラー');
+  await page.fill('#reopen', '2027-01-04');
+  await page.fill('#name', '<img src=x onerror=alert(1)>');
+  check((await page.locator('.out img').count()) === 0, 'XSS: HTMLとして解釈されない');
+  await page.fill('#name', 'サンプル商店');
+  await page.locator('.out button').first().click();
+  const clip = await page.evaluate(() => navigator.clipboard.readText());
+  check(clip.includes('サンプル商店'), 'コピーで内容がクリップボードへ');
+  check((await page.locator('.out button').first().innerText()) === 'コピーしました', 'コピー完了表示');
+  check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), '横スクロールなし(スマホ幅)');
+  // --- round 2 ---
+  await page.selectOption('#preset', 'gw');
+  const gwStart = await page.inputValue('#start');
+  check(new Date(gwStart) > new Date(), `GWプリセットは未来の日付 (${gwStart})`);
+  check((await page.inputValue('#label')) === 'ゴールデンウィーク', 'プリセットで名称が入る');
+  check((await page.locator('.out pre').first().innerText()).startsWith('ゴールデンウィーク休業のお知らせ'), '名称が文面に反映');
+  await page.fill('#start', '2026-12-29'); await page.fill('#reopen', '2027-01-04');
+  await page.fill('#label', '');
+  await page.fill('#name', 'あ'.repeat(150));
+  check((await page.locator('.out .cnt.warn').count()) === 1, 'SNS 140字超の警告');
+  await page.fill('#name', 'サンプル商店');
+  await page.fill('#last', '2026-12-30');
+  check((await page.locator('#msgs .err').count()) === 1, '最終受付日>初日でエラー');
+  await page.fill('#last', '2026-12-26');
+  check((await page.locator('#msgs .err').count()) === 0, '最終受付日修正でエラー解消');
+  await page.screenshot({ path: process.env.SHOT ?? 'e2e/shot-mobile.png', fullPage: true });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.screenshot({ path: (process.env.SHOT ?? 'e2e/shot-mobile.png').replace('.png', '-dark.png'), fullPage: true });
+  // --- round 3 ---
+  const bh = await page.locator('.out button').first().evaluate((b) => b.getBoundingClientRect().height);
+  check(bh < 40, `コピーボタンが折り返さない (h=${Math.round(bh)})`);
+  check(!(await page.locator('.hint').innerText()).includes('祝日・曜日'), '祝日自動判定の誤記載なし');
+  const ctx2 = await browser.newContext({ timezoneId: 'Pacific/Auckland', locale: 'ja-JP' });
+  const p2 = await ctx2.newPage();
+  await p2.goto('http://localhost:5199/');
+  await p2.fill('#name', 'TZ'); await p2.fill('#start', '2026-12-29'); await p2.fill('#reopen', '2027-01-04');
+  check((await p2.locator('.out pre').first().innerText()).includes('12月29日(火)'), 'TZ差(NZ)でも曜日が変わらない');
+  await ctx2.close();
+  check(errs.length === 0, `コンソールエラーなし ${errs.join('|')}`);
+} finally { await browser.close(); srv.kill(); }
+process.exit(fails.length ? 1 : 0);

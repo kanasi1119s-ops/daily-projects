@@ -1,0 +1,22 @@
+:root{--bg:#f6f7f4;--fg:#1f2a24;--card:#fff;--bd:#d8ddd5;--ac:#2f6f4f;--ac-fg:#fff;--err:#b3261e;--warn:#8a5a00;--mut:#5b665f}
+@media (prefers-color-scheme:dark){:root{--bg:#141a16;--fg:#e8efe9;--card:#1d2620;--bd:#33403a;--ac:#6bbf93;--ac-fg:#0d1a12;--err:#ff8a80;--warn:#f0c36b;--mut:#9fb0a5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 16px}
+header{padding-top:24px}h1{margin:0;font-size:1.6rem}.sub{color:var(--mut);margin:.3rem 0 1rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin:16px 0}
+h2{font-size:1.1rem;margin:0 0 .5rem}
+label{display:block;margin:.7rem 0;font-weight:600;font-size:.92rem}
+input,select,textarea{display:block;width:100%;margin-top:.25rem;padding:.55rem .6rem;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.row{grid-template-columns:1fr}}
+.req{color:var(--err);font-size:.75rem;margin-left:.3rem}
+#msgs p{margin:.3rem 0;font-size:.9rem}.err{color:var(--err)}.warn{color:var(--warn)}
+.out{border:1px solid var(--bd);border-radius:8px;margin:.8rem 0}
+.out>header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:.4rem .7rem;border-bottom:1px solid var(--bd);max-width:none;margin:0}
+.out h3{margin:0;font-size:.95rem;flex:1}.cnt{text-align:right}
+.out pre{margin:0;padding:.7rem;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:.92rem}
+button{white-space:nowrap;flex-shrink:0;font:inherit;font-size:.85rem;padding:.35rem .8rem;border-radius:8px;border:0;background:var(--ac);color:var(--ac-fg);cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cnt{color:var(--mut);font-size:.8rem}.hint{color:var(--mut);font-size:.85rem}
+footer{color:var(--mut);font-size:.8rem;padding-bottom:32px}
