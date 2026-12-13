@@ -1,0 +1,12 @@
+{
+  "name": "anbun-memo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "家事按分の計算と根拠メモ生成（ブラウザ内完結の静的サイト）",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/build.js",
+    "start": "node scripts/serve.js"
+  }
+}

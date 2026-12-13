@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>按分メモ - 家事按分の計算と根拠メモ作成</title>
+<meta name="description" content="自宅兼事務所の家賃・電気代・通信費などの家事按分を計算し、根拠メモを作成。入力データはブラウザ内だけで処理されます。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>按分メモ</h1><p>家事按分の計算と、あとから説明できる「根拠メモ」づくり。入力内容はこの端末のブラウザ内だけで処理され、サーバーへは送信されません。</p></header>
+<main>
+<section aria-labelledby="s1"><h2 id="s1">基本情報</h2>
+<label>メモのタイトル <input id="title" value="家事按分 根拠メモ"></label>
+<label>対象年分 <input id="fy" type="number" min="2000" max="2100"></label>
+</section>
+<section aria-labelledby="s2"><h2 id="s2">按分する項目</h2>
+<div id="items"></div>
+<button id="add" type="button">＋ 項目を追加</button>
+</section>
+<section aria-labelledby="s3"><h2 id="s3">按分の考え方（任意）</h2>
+<textarea id="note" rows="4" placeholder="例: 仕事部屋は6畳の専用スペースで、平日は1日8時間使用。間取り図・稼働記録を保管。"></textarea>
+</section>
+<section aria-labelledby="s4"><h2 id="s4">結果</h2>
+<div id="result" aria-live="polite"></div>
+<div class="actions">
+<button id="copy" type="button">メモをコピー</button>
+<button id="dl" type="button">Markdownで保存</button>
+<button id="print" type="button">印刷 / PDF</button>
+<button id="export" type="button">データ書き出し(JSON)</button>
+<label class="file">データ読み込み<input id="import" type="file" accept="application/json"></label>
+<button id="reset" type="button" class="danger">入力をすべて消去</button>
+</div>
+<pre id="memo" aria-label="根拠メモのプレビュー"></pre>
+</section>
+</main>
+<footer><p>本ツールは計算補助であり、税務・法律上の助言ではありません。按分割合の妥当性は事業の実態により異なります。最終判断は税務署・税理士にご確認ください。入力値はブラウザのlocalStorageに保存されます（共有端末では「消去」をご利用ください）。</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
