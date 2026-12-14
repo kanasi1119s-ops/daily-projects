@@ -1,0 +1,12 @@
+{
+  "name": "freelance-notice",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "フリーランス法 第3条 取引条件明示書ジェネレーター(ブラウザ内完結)",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs"
+  }
+}
