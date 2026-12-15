@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>インボイス消費税 納税額比較シミュレーター</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.6;color:#222}
+label{display:block;margin:.6rem 0 .2rem;font-weight:600}input,select{width:100%;padding:.5rem;font-size:1rem;box-sizing:border-box}
+table{width:100%;border-collapse:collapse;margin-top:1rem}td,th{border-bottom:1px solid #ddd;padding:.5rem;text-align:left}
+.best{background:#e8f6ec}.note{font-size:.8rem;color:#555}.warn{background:#fff6e0;padding:.6rem;border-radius:6px;font-size:.85rem}
+#err{color:#b00020}
+</style></head><body>
+<h1>インボイス消費税 納税額比較</h1>
+<p class="warn">概算シミュレーターです。税理士の助言・申告書の代わりではありません。特例の適用可否・税率・期間は必ず<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice.htm">国税庁の最新情報</a>で確認してください。入力データは端末内で処理され、送信されません。</p>
+<form id="f">
+<label for="sales10">年間売上(税抜・10%)円</label><input id="sales10" type="number" min="0" inputmode="numeric" value="5000000">
+<label for="sales8">年間売上(税抜・軽減8%)円</label><input id="sales8" type="number" min="0" inputmode="numeric" value="0">
+<label for="purchases10">課税仕入・経費(税抜・10%)円</label><input id="purchases10" type="number" min="0" inputmode="numeric" value="1000000">
+<label for="purchases8">課税仕入・経費(税抜・8%)円</label><input id="purchases8" type="number" min="0" inputmode="numeric" value="0">
+<label for="businessType">簡易課税の事業区分</label><select id="businessType"></select>
+<label for="specialType">特例(2割/3割)</label><select id="specialType"><option value="">使わない</option><option value="2">2割特例</option><option value="3">3割特例</option></select>
+</form>
+<p id="err" role="alert"></p>
+<table id="out" aria-live="polite"></table>
+<script type="module" src="app.js"></script>
+</body></html>
