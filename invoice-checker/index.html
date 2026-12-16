@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>インボイスチェッカー - 登録番号の形式チェックと消費税計算</title>
+<meta name="description" content="適格請求書の登録番号(T+13桁)の形式チェック、記載要件チェックリスト、税率ごとの消費税計算をブラウザ内で。入力データは送信されません。">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<header><h1>インボイスチェッカー</h1><p>入力内容はすべてお使いのブラウザ内で処理され、外部に送信されません。</p></header>
+<main>
+<section id="tnum">
+  <h2>1. 登録番号の形式チェック</h2>
+  <label for="tin">登録番号(例: T1234567890123)</label>
+  <input id="tin" type="text" autocomplete="off" inputmode="latin" placeholder="T + 13桁">
+  <p id="tres" role="status" aria-live="polite"></p>
+  <p class="warn">※ 形式と法人番号のチェックデジットのみを確認します。<strong>登録の実在・有効性は確認できません。</strong>取引前に国税庁「適格請求書発行事業者公表サイト」で必ず照合してください。</p>
+</section>
+<section id="req">
+  <h2>2. 適格請求書の記載要件チェック</h2>
+  <ul id="reqlist"></ul>
+  <p id="reqres" role="status" aria-live="polite"></p>
+  <p class="note" id="retail"></p>
+</section>
+<section id="calc">
+  <h2>3. 税率別 消費税計算</h2>
+  <div class="row">
+    <label>金額の種類
+      <select id="mode"><option value="excl">税抜</option><option value="incl">税込</option></select></label>
+    <label>端数処理
+      <select id="round"><option value="floor">切り捨て</option><option value="round">四捨五入</option><option value="ceil">切り上げ</option></select></label>
+  </div>
+  <table id="lines"><thead><tr><th>金額(円)</th><th>税率</th><th></th></tr></thead><tbody></tbody></table>
+  <p id="calcwarn" class="ng" role="status" aria-live="polite"></p>
+  <button id="add" type="button">行を追加</button>
+  <table id="sum"><thead><tr><th>税率</th><th>税抜合計</th><th>消費税額</th><th>税込合計</th></tr></thead><tbody></tbody></table>
+  <p class="note">端数処理は請求書1枚につき税率ごとに1回です(明細ごとの端数処理は認められません)。値引き・返品などのマイナス金額は未対応です(0以上の整数のみ)。本ツールは目安であり、税務上の最終判断は税理士等にご確認ください。</p>
+</section>
+</main>
+<footer><p>本ツールは情報提供を目的とし、税務・法律上の助言ではありません。</p></footer>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>
