@@ -69,6 +69,15 @@ describe('validate', () => {
       expect(errors({ ...valid(), feeAmount: v }).map((i) => i.field)).toContain('feeAmount');
     }
   });
+  it('warns (not errors) on fractional amounts', () => {
+    const f = { ...valid(), feeAmount: '1000.5' };
+    expect(errors(f)).toEqual([]);
+    expect(validate(f).some((i) => i.field === 'feeAmount' && i.level === 'warn')).toBe(true);
+  });
+  it('does not claim a 60-day issue twice for inspection', () => {
+    const f = { ...valid(), hasInspection: true, inspectionDate: '2026-12-28', paymentDate: '2027-03-31' };
+    expect(validate(f).filter((i) => i.field === 'inspectionDate')).toEqual([]);
+  });
   it('accepts comma-formatted amounts', () => {
     expect(errors({ ...valid(), feeAmount: '300,000' })).toEqual([]);
   });
@@ -88,6 +97,9 @@ describe('render', () => {
   it('omits IP row when empty and renumbers none', () => {
     const f = { ...valid(), ipNote: '' };
     expect(buildRows(f).length).toBe(9);
+  });
+  it('leaves fee blank when amount is empty', () => {
+    expect(buildRows(emptyForm()).find((r) => r.no === '7')!.value).toBe('');
   });
   it('renders plain text with amount', () => {
     const t = toPlainText(valid());

@@ -8,7 +8,22 @@ const STORAGE_KEY = 'freelance-3jo-draft-v1';
 function loadDraft(): FormData {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return { ...emptyForm(), ...JSON.parse(raw) };
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      const base = emptyForm() as unknown as Record<string, unknown>;
+      const out: Record<string, unknown> = { ...base };
+      if (parsed && typeof parsed === 'object') {
+        // 既知のキーかつ同じ型の値のみ採用（壊れた下書きでクラッシュさせない）
+        for (const k of Object.keys(base)) {
+          if (typeof (parsed as Record<string, unknown>)[k] === typeof base[k]) out[k] = (parsed as Record<string, unknown>)[k];
+        }
+      }
+      const f = out as unknown as FormData;
+      if (!['fixed', 'hourly', 'unit'].includes(f.feeType)) f.feeType = 'fixed';
+      if (!['bank', 'other'].includes(f.paymentMethod)) f.paymentMethod = 'bank';
+      if (!['incl', 'excl'].includes(f.taxMode)) f.taxMode = 'excl';
+      return f;
+    }
   } catch {
     /* storage unavailable */
   }
@@ -123,7 +138,7 @@ export default function App() {
               <input id="hasInspection" type="checkbox" checked={form.hasInspection} onChange={(e) => set('hasInspection', e.target.checked)} />
               <label htmlFor="hasInspection">検査を行う</label>
             </div>
-            {form.hasInspection && <Field k="inspectionDate" issues={fieldIssues('inspectionDate')} label="検査完了日 *">{text('inspectionDate', { type: 'date' })}</Field>}
+            {form.hasInspection && <Field k="inspectionDate" issues={fieldIssues('inspectionDate')} label="検査完了日 *" hint="検査をしても、報酬60日ルールの起算日は「納品（受領）日」のままです。">{text('inspectionDate', { type: 'date' })}</Field>}
           </fieldset>
 
           <fieldset>

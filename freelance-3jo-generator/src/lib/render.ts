@@ -24,10 +24,12 @@ export function buildRows(f: FormData): Row[] {
   const party = (name: string, addr: string) => [name.trim(), addr.trim()].filter(Boolean).join('\n');
   const tax = f.taxMode === 'incl' ? '（消費税込）' : '（消費税別）';
   let fee: string;
-  if (f.feeType === 'fixed') fee = `${formatYen(f.feeAmount)} ${tax}`;
+  const yen = formatYen(f.feeAmount);
+  if (!yen || !(parseAmount(f.feeAmount) > 0)) fee = '';
+  else if (f.feeType === 'fixed') fee = `${yen} ${tax}`;
   else {
     const unit = f.feeType === 'hourly' ? '時間単価' : '数量単価';
-    fee = `${unit} ${formatYen(f.feeAmount)} ${tax}\n算定方法: ${f.feeCalcNote.trim()}`;
+    fee = `${unit} ${yen} ${tax}\n算定方法: ${f.feeCalcNote.trim()}`;
   }
   const delivery = [`期日: ${formatDate(f.deliveryDate)}`, `場所: ${f.deliveryPlace.trim()}`].join('\n');
   const inspection = f.hasInspection ? `検査完了日: ${formatDate(f.inspectionDate)}` : '検査は行いません。';

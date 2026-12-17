@@ -29,6 +29,10 @@ const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} $
   await page.fill('#feeAmount', '300000');
   await page.fill('#paymentDate', '2027-02-28');
 
+  // 1b. 未入力時はダウンロードされない
+  const early = await Promise.race([page.waitForEvent('download', { timeout: 800 }).then(() => true).catch(() => false), page.click('text=.txt でダウンロード').then(() => new Promise((r) => setTimeout(() => r(false), 900)))]);
+  check('download blocked while invalid', early === false);
+
   // 2. 60日超でエラーが出てコピー等がブロックされる
   await page.click('text=テキストをコピー');
   check('60-day error shown', await page.locator('text=60日以内').first().isVisible());
@@ -56,11 +60,20 @@ const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} $
   await page.selectOption('#paymentMethod', 'other');
   check('payment note appears', await page.locator('#paymentMethodNote').isVisible());
 
+  // 5b. 壊れた下書きでもクラッシュしない
+  await page.evaluate(() => localStorage.setItem('freelance-3jo-draft-v1', JSON.stringify({ feeType: 'zzz', clientName: 123, hasInspection: 'x', paymentMethod: null })));
+  await page.reload();
+  check('corrupt draft handled', await page.locator('#clientName').isVisible() && (await page.inputValue('#clientName')) === '');
+  await page.evaluate(() => localStorage.setItem('freelance-3jo-draft-v1', 'not json'));
+  await page.reload();
+  check('invalid JSON draft handled', await page.locator('#clientName').isVisible());
+
   // 6. スマホ幅で横スクロールなし
   await page.setViewportSize({ width: 375, height: 800 });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   check('no horizontal scroll at 375px', !overflow);
 
+  await page.screenshot({ path: process.env.SHOT || '/tmp/claude-0/shot.png', fullPage: true });
   check('no console/page errors', errors.length === 0, errors.join(' | '));
   await browser.close();
   process.exit(failed ? 1 : 0);

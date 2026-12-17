@@ -65,16 +65,13 @@ export function validate(f: FormData): Issue[] {
     if (!f.inspectionDate) err('inspectionDate', '検査を行う場合は検査完了日を入力してください。');
     else if (Number.isNaN(insp)) err('inspectionDate', '検査完了日の形式が正しくありません。');
     else if (!Number.isNaN(delivery) && insp < delivery) warn('inspectionDate', '検査完了日が納品期日より前になっています。');
-    if (!Number.isNaN(insp) && !Number.isNaN(delivery) && !Number.isNaN(pay) && pay - delivery > 60) {
-      // 検査で60日の起算日は後ろ倒しにならないことの注意
-      warn('inspectionDate', '検査をしても、60日の起算日は「受領日」のままです（検査完了日ではありません）。');
-    }
   }
 
   const amount = parseAmount(f.feeAmount);
   if (f.feeType === 'fixed') {
     if (f.feeAmount.trim() === '') err('feeAmount', '報酬の額を入力してください。');
     else if (!(amount > 0)) err('feeAmount', '報酬の額は0より大きい数値で入力してください。');
+    else if (!Number.isInteger(amount)) warn('feeAmount', '小数が含まれています。表示は円未満を四捨五入します。');
   } else {
     if (f.feeAmount.trim() === '' || !(amount > 0)) err('feeAmount', '単価（時間単価・数量単価）を0より大きい数値で入力してください。');
     if (f.feeCalcNote.trim() === '') err('feeCalcNote', '報酬の算定方法（単価と数量・時間の決め方など）を入力してください。');
