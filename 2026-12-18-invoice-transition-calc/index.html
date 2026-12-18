@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>インボイス経過措置カルキュレーター</title>
+<meta name="description" content="免税事業者からの仕入の控除額と、2割/3割特例・簡易課税・本則の納税額をブラウザだけで概算。入力データは外部送信されません。">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<header><h1>インボイス経過措置カルキュレーター</h1>
+<p class="lead">入力内容はこの端末のブラウザ内だけで計算され、送信・保存されません。</p></header>
+<main>
+<div class="warn" role="note">⚠ 本ツールは概算の参考用で、税務・法律上の助言ではありません。申告前に国税庁の最新情報または税理士に確認してください。<span id="verify"></span></div>
+<section aria-labelledby="h-buy"><h2 id="h-buy">① 免税事業者等からの仕入の控除額</h2>
+<table id="buy"><thead><tr><th>取引日</th><th>税込金額(円)</th><th>税率</th><th>消費税額</th><th>控除割合</th><th>控除できる額</th><th></th></tr></thead><tbody></tbody></table>
+<button id="addRow" type="button">行を追加</button>
+<p id="buyTotal" class="total" aria-live="polite"></p></section>
+<section aria-labelledby="h-sell"><h2 id="h-sell">② 売手側: 納税額の比較（概算）</h2>
+<form id="sell">
+<label>申告年（個人は暦年）<select name="year"><option>2026</option><option>2027</option><option>2028</option><option>2029</option></select></label>
+<label>事業者区分<select name="isIndividual"><option value="1">個人事業者</option><option value="0">法人</option></select></label>
+<label>免税事業者から登録した<select name="fromExempt"><option value="1">はい</option><option value="0">いいえ</option></select></label>
+<label>課税売上 税込(10%)<input name="sales10" type="number" min="0" step="1" value="0"></label>
+<label>課税売上 税込(軽減8%)<input name="sales8" type="number" min="0" step="1" value="0"></label>
+<label>課税仕入 税込(10%)<input name="purchase10" type="number" min="0" step="1" value="0"></label>
+<label>課税仕入 税込(軽減8%)<input name="purchase8" type="number" min="0" step="1" value="0"></label>
+<label>簡易課税の事業区分<select name="categoryId"></select></label>
+</form>
+<table id="sellRes" aria-live="polite"></table>
+<p id="sellNote" class="note"></p></section>
+</main>
+<footer><p>制度データ出典: <a id="src" rel="noopener">国税庁 令和8年度税制改正特集</a>。地方消費税を含む10%/8%で単純計算、端数は切り捨て。</p></footer>
+<script type="module" src="/src/main.ts"></script>
+</body></html>

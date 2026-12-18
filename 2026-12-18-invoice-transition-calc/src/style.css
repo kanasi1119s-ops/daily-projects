@@ -1,0 +1,11 @@
+:root{--bg:#fff;--fg:#1c2330;--mut:#5a6578;--line:#d5dbe6;--acc:#0b5fd1;--warn:#fff4d6;--best:#e3f5e8}
+@media (prefers-color-scheme:dark){:root{--bg:#12161d;--fg:#e8ecf3;--mut:#9aa6ba;--line:#2c3544;--acc:#6aa5ff;--warn:#3a3217;--best:#183a24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+header,main,footer{max-width:860px;margin:0 auto;padding:0 16px}h1{font-size:1.5rem;margin:1.2rem 0 .2rem}.lead,.note,footer{color:var(--mut);font-size:.9rem}
+.warn{background:var(--warn);padding:.6rem .8rem;border-radius:8px;margin:1rem 0;font-size:.9rem}
+section{margin:1.5rem 0}h2{font-size:1.15rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border-bottom:1px solid var(--line);padding:.35rem .3rem;text-align:right}th:first-child,td:first-child{text-align:left}
+#buy{display:block;overflow-x:auto}input,select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.35rem .5rem}
+button{cursor:pointer;color:var(--acc)}#sell{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.7rem;margin-bottom:1rem}
+#sell label{display:flex;flex-direction:column;font-size:.85rem;color:var(--mut);gap:.2rem}
+.total{font-weight:700}tr.best td{background:var(--best);font-weight:700}#sellRes th{text-align:left}a{color:var(--acc)}
