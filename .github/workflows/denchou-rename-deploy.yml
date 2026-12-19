@@ -1,0 +1,17 @@
+# 手動実行専用（公開は人間の承認後）。事前にリポジトリ設定でGitHub Pagesを有効化すること。
+name: denchou-rename deploy (manual)
+on: workflow_dispatch
+permissions: { contents: read, pages: write, id-token: write }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages }
+    defaults: { run: { working-directory: denchou-rename } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: denchou-rename/dist }
+      - uses: actions/deploy-pages@v4
