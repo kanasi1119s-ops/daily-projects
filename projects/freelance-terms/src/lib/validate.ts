@@ -2,6 +2,11 @@ import type { Issue, TermsInput } from './types'
 
 const DAY = 86400000
 
+/** 全角数字・全角カンマ・空白を半角数字のみに正規化 */
+export function normalizeAmount(s: string): string {
+  return s.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xfee0)).replace(/[,，、\s]/g, '')
+}
+
 /** YYYY-MM-DD を UTC の日付として解釈。不正なら null */
 export function parseDate(s: string): Date | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null

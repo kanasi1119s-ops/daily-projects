@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { validate, daysBetween, parseDate, hasErrors } from './validate'
+import { validate, daysBetween, parseDate, hasErrors, normalizeAmount } from './validate'
 import { buildText, buildLines } from './generate'
 import { emptyInput, type TermsInput } from './types'
 
@@ -40,8 +40,15 @@ describe('generate', () => {
     expect(t).toContain('2027年1月31日')
     expect(t).toContain('法的助言ではありません')
   })
+  it('empty amount is not rendered as 0円', () => {
+    expect(buildLines(emptyInput()).find(l => l.label === '報酬の額')!.value).toBe('')
+  })
   it('includes withholding only when set', () => {
     expect(buildLines(ok()).some(l => l.label === '源泉徴収')).toBe(false)
     expect(buildLines(ok({ withholding: true })).some(l => l.label === '源泉徴収')).toBe(true)
   })
+})
+
+describe('normalizeAmount', () => {
+  it('full-width and commas', () => expect(normalizeAmount('１００，０００')).toBe('100000'))
 })

@@ -1,16 +1,19 @@
-import { useMemo, useState } from 'react'
+import { Children, cloneElement, isValidElement, useId, useMemo, useState } from 'react'
 import { emptyInput, type TermsInput, type Issue } from './lib/types'
-import { validate, hasErrors } from './lib/validate'
+import { validate, hasErrors, normalizeAmount } from './lib/validate'
 import { buildLines, buildText } from './lib/generate'
 
 type Setter = <K extends keyof TermsInput>(k: K, v: TermsInput[K]) => void
 
 function Field(p: { label: string; hint?: string; issues: Issue[]; name: keyof TermsInput; children: React.ReactNode }) {
   const mine = p.issues.filter(i => i.field === p.name)
+  const id = useId()
+  const kids = Children.toArray(p.children).map((c, n) =>
+    n === 0 && isValidElement<{ id?: string }>(c) ? cloneElement(c, { id }) : c)
   return (
     <div className="field">
-      <label>{p.label}</label>
-      {p.children}
+      <label htmlFor={id}>{p.label}</label>
+      {kids}
       {p.hint && <small>{p.hint}</small>}
       {mine.map((m, k) => <div key={k} className={m.level === 'error' ? 'msg err' : 'msg warn'} role="alert">{m.message}</div>)}
     </div>
@@ -69,7 +72,7 @@ export default function App() {
             </select>
           </Field>
           {v.amountMode === 'fixed'
-            ? <Field label="報酬額(円) *" name="amount" issues={shown}><input inputMode="numeric" value={v.amount} onChange={e => set('amount', e.target.value.replace(/[,\s]/g, ''))} /></Field>
+            ? <Field label="報酬額(円) *" name="amount" issues={shown}><input inputMode="numeric" value={v.amount} onChange={e => set('amount', normalizeAmount(e.target.value))} /></Field>
             : <Field label="算定方法 *" name="amountCalc" issues={shown} hint="例: 1時間あたり5,000円 × 作業時間(月次で報告)"><textarea rows={2} value={v.amountCalc} onChange={e => set('amountCalc', e.target.value)} /></Field>}
           <label className="check"><input type="checkbox" checked={v.taxIncluded} onChange={e => set('taxIncluded', e.target.checked)} />上記は消費税込み</label>
           <Field label="支払期日 *" name="paymentDate" issues={shown} hint="受領日から60日以内で、できる限り短く設定"><input type="date" value={v.paymentDate} onChange={e => set('paymentDate', e.target.value)} /></Field>

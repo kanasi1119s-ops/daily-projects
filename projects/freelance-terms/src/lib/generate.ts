@@ -16,7 +16,8 @@ export interface Line { label: string; value: string }
 /** 書面の各行(ラベル/値)を返す。UIの表示・印刷・テキスト出力で共用 */
 export function buildLines(i: TermsInput): Line[] {
   const tax = i.taxIncluded ? '(消費税及び地方消費税を含む)' : '(消費税及び地方消費税を別途支払う)'
-  const amount = i.amountMode === 'fixed' ? `${yen(i.amount || '0')} ${tax}` : `${i.amountCalc.trim()} ${tax}`
+  const base = i.amountMode === 'fixed' ? (i.amount ? yen(i.amount) : '') : i.amountCalc.trim()
+  const amount = base ? `${base} ${tax}` : ''
   const method = i.paymentMethod === 'その他(現金以外)' ? `現金以外: ${i.paymentMethodDetail.trim()}` : i.paymentMethod
   const lines: Line[] = [
     { label: '委託事業者(発注者)', value: [i.clientName.trim(), i.clientAddress.trim()].filter(Boolean).join(' / ') },
@@ -24,7 +25,7 @@ export function buildLines(i: TermsInput): Line[] {
     { label: '委託日', value: jpDate(i.orderDate) },
     { label: '給付の内容(業務内容)', value: i.workDescription.trim() },
     { label: '給付を受領する期日(役務の提供を受ける期日)', value: jpDate(i.deliveryDate) },
-    { label: '給付を受領する場所(役務の提供を受ける場所)', value: i.deliveryPlace.trim() || '(納品物の電子的送付 / 別途協議)' },
+    { label: '給付を受領する場所(役務の提供を受ける場所)', value: i.deliveryPlace.trim() || '指定なし(オンライン納品等の場合)' },
     { label: '検査完了日', value: i.noInspection ? '検査を行わない' : jpDate(i.inspectionDate) },
     { label: '報酬の額', value: amount },
     { label: '支払期日', value: jpDate(i.paymentDate) },
