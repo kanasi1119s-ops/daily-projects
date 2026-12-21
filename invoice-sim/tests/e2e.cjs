@@ -1,0 +1,22 @@
+const { chromium } = require("playwright");
+const { spawn } = require("child_process");
+(async () => {
+  const srv = spawn("npx", ["vite", "preview", "--port", "4789"], { stdio: "ignore" });
+  await new Promise((r) => setTimeout(r, 2500));
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 375, height: 800 } });
+  const errs = [];
+  p.on("pageerror", (e) => errs.push(String(e)));
+  p.on("console", (m) => m.type() === "error" && errs.push(m.text()));
+  await p.goto("http://localhost:4789/"); await p.evaluate(() => document.querySelector("details").open = true);
+  const out = async () => (await p.textContent("#out")) + "|" + (await p.textContent("#err"));
+  console.log("1 default:", (await out()).slice(0, 200));
+  await p.fill("#salesStd", "-5"); console.log("2 negative:", await out());
+  await p.fill("#salesStd", ""); console.log("3 empty:", await out());
+  await p.fill("#salesStd", "5000000"); await p.fill("#b2bShare", "150"); console.log("4 share150:", await out());
+  await p.fill("#b2bShare", "50"); await p.fill("#specialRatio", ""); console.log("5 ratio abc:", await out());
+  await p.fill("#specialRatio", "20"); await p.fill("#discountRate", "30"); console.log("6 bigDiscount best:", await p.textContent("tr.best td"));
+  console.log("hscroll:", await p.evaluate(() => document.documentElement.scrollWidth > innerWidth));
+  console.log("errors:", errs);
+  await b.close(); srv.kill();
+})();

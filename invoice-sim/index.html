@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>インボイス登録 損益シミュレーター</title>
+<meta name="description" content="免税事業者がインボイス登録した場合としない場合の税負担を比較する概算ツール。入力内容は端末内で処理され、送信されません。">
+<style>
+:root{--bg:#f7f8fa;--fg:#1c2330;--card:#fff;--ac:#2563eb;--mu:#667085;--bd:#d9dee7;--ok:#0a7d4f}
+@media(prefers-color-scheme:dark){:root{--bg:#10141c;--fg:#e8ecf3;--card:#1a2030;--ac:#6ea0ff;--mu:#98a2b3;--bd:#2c3547;--ok:#4ade80}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem}.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin:12px 0}
+label{display:block;margin:10px 0 2px;font-size:.9rem}input,select{width:100%;padding:8px;font-size:1rem;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid var(--bd);text-align:right}th:first-child,td:first-child{text-align:left}
+tr.best{background:color-mix(in srgb,var(--ok) 15%,transparent);font-weight:600}
+.err{color:#d92d20}.note,.small{color:var(--mu);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<h1>インボイス登録 損益シミュレーター</h1>
+<p class="note">免税事業者が「登録する/しない」で年間の負担がどう変わるかを概算します。入力はこの端末内だけで計算され、送信・保存されません。</p>
+<form id="f" class="card" novalidate>
+<div class="grid">
+<div><label for="salesStd">課税売上(税抜・10%) 円</label><input id="salesStd" type="number" min="0" value="5000000"></div>
+<div><label for="salesRed">課税売上(税抜・軽減8%) 円</label><input id="salesRed" type="number" min="0" value="0"></div>
+<div><label for="purchasesStd">課税仕入(税抜・10%) 円</label><input id="purchasesStd" type="number" min="0" value="1000000"></div>
+<div><label for="purchasesRed">課税仕入(税抜・軽減8%) 円</label><input id="purchasesRed" type="number" min="0" value="0"></div>
+<div><label for="businessType">簡易課税の事業区分</label>
+<select id="businessType"><option value="1">第1種 卸売 (90%)</option><option value="2">第2種 小売 (80%)</option><option value="3">第3種 製造等 (70%)</option><option value="4">第4種 その他 (60%)</option><option value="5" selected>第5種 サービス等 (50%)</option><option value="6">第6種 不動産 (40%)</option></select></div>
+<div><label for="adminCost">登録後の年間事務コスト 円</label><input id="adminCost" type="number" min="0" value="50000"></div>
+<div><label for="b2bShare">課税事業者向け売上の割合 %</label><input id="b2bShare" type="number" min="0" max="100" value="50"></div>
+<div><label for="discountRate">免税のままの場合の想定値引き率 %</label><input id="discountRate" type="number" min="0" max="100" value="5"></div>
+</div>
+<details><summary>制度パラメータ(要確認)</summary>
+<label><input type="checkbox" id="specialEnabled" style="width:auto"> 小規模事業者の負担軽減特例を適用できるものとして計算(適用可否は要確認・既定はオフ)</label>
+<label for="specialRatio">特例の納付割合 %(2割特例=20)</label><input id="specialRatio" type="number" min="0" max="100" value="20">
+<p class="small">税制は改正されます。最新の要件は国税庁の公表情報で必ずご確認ください。</p></details>
+</form>
+<p id="err" class="err" role="alert"></p>
+<section class="card" id="out" aria-live="polite"></section>
+<section class="card small">
+<p>※本ツールは一般的な情報提供と概算を目的とし、税務・法律上の助言ではありません。個別の判断は税理士等の専門家または税務署にご相談ください。結果の正確性・有利不利は保証されません。</p>
+<p>※端数処理、売上割合の按分、免税点、適用要件(事前届出・基準期間など)は簡略化しています。</p>
+</section>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
