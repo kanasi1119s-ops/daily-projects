@@ -1,4 +1,4 @@
-import { simulate, best, breakEvenDiscount, type Input } from "./calc";
+import { simulate, best, breakEvenDiscount, warnings, type Input } from "./calc";
 import { DEFAULT_RULES, type Rules } from "./rules";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -29,7 +29,8 @@ function render(): void {
     const b = best(opts);
     const be = breakEvenDiscount(input, rules);
     $("err").textContent = "";
-    $("out").innerHTML =
+    const warn = warnings(input).map((w) => `<p class="err">⚠ ${esc(w)}</p>`).join("");
+    $("out").innerHTML = warn +
       `<h2>比較結果(年額・概算)</h2><table><thead><tr><th>選択肢</th><th>納税額</th><th>追加コスト</th><th>合計</th></tr></thead><tbody>` +
       opts.map((o) => `<tr class="${o === b ? "best" : ""}"><td>${esc(o.label)}${o.note ? `<br><span class="small">${esc(o.note)}</span>` : ""}</td><td>${fmt(o.tax)}</td><td>${fmt(o.extraCost)}</td><td>${fmt(o.total)}</td></tr>`).join("") +
       `</tbody></table><p>この入力条件で合計負担が最小の選択肢: <strong>${esc(b.label)}</strong></p>` +

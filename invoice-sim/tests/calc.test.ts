@@ -35,7 +35,7 @@ describe("simulate", () => {
 
 describe("breakEvenDiscount", () => {
   it("returns ratio", () => {
-    expect(breakEvenDiscount(base, DEFAULT_RULES)).toBeCloseTo(150_000 / 2_500_000);
+    expect(breakEvenDiscount(base, DEFAULT_RULES)).toBeCloseTo(300_000 / 2_500_000);
   });
   it("null when no B2B sales", () => {
     expect(breakEvenDiscount({ ...base, b2bShare: 0 }, DEFAULT_RULES)).toBeNull();

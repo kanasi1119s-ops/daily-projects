@@ -25,6 +25,7 @@ const yen = (n: number) => Math.floor(n);
 function check(i: Input): void {
   const nums = [i.salesStd, i.salesRed, i.purchasesStd, i.purchasesRed, i.adminCost];
   if (nums.some((n) => !Number.isFinite(n) || n < 0)) throw new Error("金額は0以上の数値で入力してください");
+  if (nums.some((n) => n > 1e13)) throw new Error("金額が大きすぎます(上限10兆円)");
   if (![1, 2, 3, 4, 5, 6].includes(i.businessType)) throw new Error("事業区分は1〜6です");
   for (const r of [i.b2bShare, i.discountRate]) {
     if (!Number.isFinite(r) || r < 0 || r > 1) throw new Error("割合は0〜100%の範囲で入力してください");
@@ -92,4 +93,14 @@ export function breakEvenDiscount(i: Input, r: Rules): number | null {
   if (registered <= 0) return 0;
   const d = registered / base;
   return d > 1 ? null : d;
+}
+
+/** 入力に対する注意表示(計算は続行する) */
+export function warnings(i: Input): string[] {
+  const w: string[] = [];
+  const sales = i.salesStd + i.salesRed;
+  if (sales === 0) w.push("課税売上が0円です。売上を入力してください。");
+  if (sales > 50_000_000) w.push("売上が5,000万円を超えており、簡易課税・特例は適用できない可能性が高いです(基準期間の売上で判定されます)。");
+  if (sales > 10_000_000) w.push("売上が1,000万円を超えている場合、すでに課税事業者である可能性があります。");
+  return w;
 }
