@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>支払期日チェッカー｜60日ルールをCSVで一括点検</title>
+  <meta name="description" content="取適法・フリーランス法の支払期日をブラウザ内で点検。データは送信されません。">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>支払期日チェッカー</h1>
+  <p>取適法・フリーランス法の「60日ルール」に触れそうな支払を、まとめて点検します。入力した内容はこのブラウザの外に送りません。</p>
+</header>
+<main>
+  <p class="notice">目安を示すツールです。法律の適用対象かどうかは判定しません。判断の前に、公正取引委員会の資料や専門家にご確認ください。</p>
+
+  <section aria-labelledby="h-bulk">
+    <h2 id="h-bulk">CSVで一括点検</h2>
+    <p>見出し行は「取引先,案件名,区分,受領日,支払期日,支払日,金額,月締め,順延合意,支払方法,元委託支払期日」。必須は受領日と支払期日の列です。Excelから貼り付けもできます。</p>
+    <p><label>CSVファイルを選ぶ <input type="file" id="file" accept=".csv,.tsv,.txt"></label></p>
+    <label for="csv">または貼り付け</label>
+    <textarea id="csv" rows="8" spellcheck="false"></textarea>
+    <p class="row">
+      <label>基準日 <input type="date" id="today"></label>
+      <button type="button" id="run">点検する</button>
+      <button type="button" id="sample" class="sub">サンプルを入れる</button>
+    </p>
+  </section>
+
+  <section aria-labelledby="h-one">
+    <h2 id="h-one">1件だけ確認</h2>
+    <form id="one">
+      <label>区分
+        <select name="law">
+          <option value="toriteki">取適法</option>
+          <option value="freelance">フリーランス法</option>
+          <option value="resale">フリーランス法（再委託）</option>
+        </select>
+      </label>
+      <label>受領日 <input type="date" name="received"></label>
+      <label>支払期日 <input type="date" name="due"></label>
+      <label>支払日（未払いは空欄） <input type="date" name="paid"></label>
+      <label>元委託の支払期日（再委託のみ） <input type="date" name="originalDue"></label>
+      <label>金額（円） <input type="text" name="amount" inputmode="numeric"></label>
+      <label>支払方法
+        <select name="method"><option value="振込">振込</option><option>手形</option><option>電子記録債権</option></select>
+      </label>
+      <label class="check"><input type="checkbox" name="monthly"> 月単位の締切制度</label>
+      <label class="check"><input type="checkbox" name="holidayAgreed"> 休業日の順延を書面で合意</label>
+      <button type="submit">確認する</button>
+    </form>
+  </section>
+
+  <p id="error" role="alert"></p>
+  <section id="result" hidden aria-labelledby="h-result">
+    <h2 id="h-result">点検結果</h2>
+    <p id="summary" role="status"></p>
+    <p class="row noprint">
+      <label class="check"><input type="checkbox" id="only"> 「問題なし」を隠す</label>
+      <button type="button" id="download" class="sub">結果をCSVで保存</button>
+      <button type="button" id="print" class="sub">印刷</button>
+    </p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>判定</th><th>取引先・案件</th><th>区分</th><th>受領日</th><th>支払期日</th><th>支払日</th><th>上限日</th><th>内容</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer><p>非公式ツールです。行政機関とは関係ありません。結果の正確性は保証しません。</p></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
