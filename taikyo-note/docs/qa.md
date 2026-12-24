@@ -12,4 +12,4 @@
 - フローリング全面張替え、単価・面積からの計算、特約の有効性判断には非対応
 - 流し台の耐用年数は解説により記述が割れる(5年を採用)
 - 確認は Chromium のみ。実機・Safari・Firefox は未確認
-- GitHub Actions と Dockerfile は未実行
+- GitHub Actions は初回実行で成功(テストとビルド)。Dockerfile は未実行
