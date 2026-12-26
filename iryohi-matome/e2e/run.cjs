@@ -99,6 +99,27 @@ const { pathToFileURL } = require('node:url');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `width ${width}`);
     }
   });
+  await step('読めない日付の行は、直すまで更新できない', async () => {
+    await page.setInputFiles('#file', { name: 'c.csv', mimeType: 'text/csv', buffer: Buffer.from('支払日,受けた人,支払先,支払額\n12月3日,A,B,200000\n') });
+    await page.waitForFunction(() => document.querySelector('#message').textContent.includes('1件を読み込み'));
+    await page.click('#rows >> text=編集');
+    await page.click('#submit');
+    assert.match(await text('#message'), /入力し直して/);
+    assert.equal(await text('#medical'), '0円');
+    await page.click('#cancel');
+  });
+  await step('2つのタブで入力しても消えない', async () => {
+    const other = await context.newPage();
+    await other.goto(url);
+    await other.fill('#person', '別タブ');
+    await other.fill('#payee', 'x');
+    await other.fill('#amount', '1');
+    await other.click('#submit');
+    await page.waitForFunction(() => document.querySelectorAll('#rows tr').length === 2);
+    await add({ amount: '2' });
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('iryohi-matome/v1')).rows.length), 3);
+    await other.close();
+  });
   assert.deepEqual(errors, []);
   assert.deepEqual(external, []);
   console.log(`E2E ${count} 項目成功（ページエラー・外部通信なし）`);

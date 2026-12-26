@@ -1,7 +1,8 @@
-import { CATEGORIES, FIELDS, MAX_ROWS, normalizeRow, checkRow, summarize, rowsToCsv, csvToRows, toFormTsv } from './core.js';
+import { CATEGORIES, FIELDS, MAX_ROWS, normalizeDate, normalizeRow, checkRow, summarize, rowsToCsv, csvToRows, toFormTsv } from './core.js';
 
 const KEY = 'iryohi-matome/v1';
 const PAGE = 100;
+const RATES = ['0', '5', '10', '20', '23', '33', '40', '45'];
 const $ = (id) => document.getElementById(id);
 const yen = (n) => `${n.toLocaleString('ja-JP')}円`;
 
@@ -10,6 +11,7 @@ let editing = -1;
 let page = 0;
 let deleted = [];
 let canSave = true;
+let badDate = ''; // 編集中の行の、読めなかった支払日
 
 function message(text, isError = false) {
   $('message').textContent = text;
@@ -25,7 +27,7 @@ function load() {
     state = {
       settings: {
         income: String(data.settings?.income ?? ''),
-        rate: String(data.settings?.rate ?? '10'),
+        rate: RATES.includes(String(data.settings?.rate)) ? String(data.settings.rate) : '10',
         checkup: data.settings?.checkup === true,
       },
       rows: data.rows.slice(0, MAX_ROWS).map(normalizeRow),
@@ -129,6 +131,7 @@ function render() {
 
 function resetForm() {
   editing = -1;
+  badDate = '';
   for (const id of ['amount', 'reimbursed', 'payee']) $(id).value = '';
   $('selfmed').checked = false;
   $('submit').textContent = '追加';
@@ -139,7 +142,12 @@ function startEdit(i) {
   editing = i;
   const r = state.rows[i];
   for (const f of FIELDS) if (f !== 'selfmed') $(f).value = r[f];
-  // 日付欄が受け付けない値は空になる
+  // 日付欄は読めない値を空にするので、入力し直してもらう
+  badDate = normalizeDate(r.date) === null ? r.date : '';
+  const fix = [];
+  if (badDate) fix.push(`支払日「${badDate}」は読めないため、入力し直してください`);
+  if (!CATEGORIES.includes(r.category)) fix.push(`区分「${r.category}」はないため、選び直してください`);
+  message(fix.join('／'), fix.length > 0);
   $('selfmed').checked = r.selfmed === '1';
   if (!CATEGORIES.includes(r.category)) $('category').value = CATEGORIES[0];
   $('submit').textContent = '更新';
@@ -167,6 +175,7 @@ $('category').replaceChildren(...CATEGORIES.map((c) => new Option(c)));
 $('form').addEventListener('submit', (e) => {
   e.preventDefault();
   if ($('date').validity.badInput) return message('支払日を最後まで入力するか、空欄にしてください。', true);
+  if (badDate && !$('date').value) return message(`支払日「${badDate}」を入力し直してください。`, true);
   const row = normalizeRow(Object.fromEntries(FIELDS.map((f) => [f, f === 'selfmed' ? ($(f).checked ? '1' : '') : $(f).value])));
   const { errors } = checkRow(row);
   if (errors.length) return message(errors.join('／'), true);
@@ -211,6 +220,7 @@ $('file').addEventListener('change', async () => {
     page = 0;
     resetForm();
     message(`${rows.length}件を読み込みました。`);
+    if (!canSave) message(`${rows.length}件を読み込みましたが、保存していません。「すべて削除」で初期化してから読み込み直してください。`, true);
     save();
     render();
   } catch (e) {
@@ -237,8 +247,24 @@ for (const id of ['income', 'rate', 'checkup']) {
   });
 }
 
+function show() {
+  $('income').value = state.settings.income;
+  $('rate').value = state.settings.rate;
+  $('checkup').checked = state.settings.checkup;
+  render();
+}
+
+// 別のタブで変更されたら読み直す（古い内容で上書きしないため）
+addEventListener('storage', (e) => {
+  if (e.key !== null && e.key !== KEY) return;
+  state = { settings: { income: '', rate: '10', checkup: false }, rows: [] };
+  canSave = true;
+  deleted = [];
+  resetForm();
+  message('別のタブでの変更を反映しました。');
+  load();
+  show();
+});
+
 load();
-$('income').value = state.settings.income;
-$('rate').value = state.settings.rate;
-$('checkup').checked = state.settings.checkup;
-render();
+show();
