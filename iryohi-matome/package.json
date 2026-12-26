@@ -1,0 +1,12 @@
+{
+  "name": "iryohi-matome",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/build.js",
+    "e2e": "node scripts/build.js && node e2e/run.cjs"
+  }
+}

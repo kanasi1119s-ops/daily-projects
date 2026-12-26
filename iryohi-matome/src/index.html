@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>医療費まとめ帳（2026年分）</title>
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;max-width:960px;margin:0 auto;padding:12px;line-height:1.6}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin-top:1.6em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+label{display:block;font-size:.85rem}
+input,select{width:100%;font:inherit;padding:6px}
+input[type=checkbox]{width:auto}
+button{font:inherit;padding:6px 12px;margin:4px 4px 4px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{border:1px solid #8886;padding:4px 6px;text-align:left;vertical-align:top}
+td.num{text-align:right;white-space:nowrap}
+.card{border:2px solid #8886;border-radius:8px;padding:10px}
+.card.best{border-color:#2a7}
+.big{font-size:1.5rem;font-weight:700}
+.error{color:#c22}.warn{color:#a60}
+.note{font-size:.8rem;opacity:.8}
+</style>
+</head>
+<body>
+<h1>医療費まとめ帳（2026年分）</h1>
+<p class="note">入力内容はこの端末のブラウザ内にだけ保存し、外部に送信しません。共用の端末では使い終わったら「すべて削除」を押してください。税務相談ではありません。</p>
+<p id="message" role="status"></p>
+
+<h2>1. 明細を入力</h2>
+<form id="form" novalidate>
+<div class="grid">
+<label>支払日<input id="date" type="date" min="2026-01-01" max="2026-12-31"></label>
+<label>受けた人<input id="person" list="people" maxlength="100"></label>
+<label>支払先<input id="payee" list="payees" maxlength="100"></label>
+<label>区分<select id="category"></select></label>
+<label>支払額（円）<input id="amount" inputmode="numeric"></label>
+<label>補填額（保険金など）<input id="reimbursed" inputmode="numeric"></label>
+</div>
+<label><input id="selfmed" type="checkbox"> セルフメディケーション税制の対象医薬品（レシートの表示で確認）</label>
+<button id="submit" type="submit">追加</button>
+<button id="cancel" type="button" hidden>編集をやめる</button>
+<datalist id="people"></datalist><datalist id="payees"></datalist>
+</form>
+<p>
+<button id="importBtn" type="button">CSVを読み込む</button>
+<button id="exportBtn" type="button">CSVで保存</button>
+<button id="sampleBtn" type="button">CSVの見本</button>
+<button id="undoBtn" type="button" hidden>削除を元に戻す</button>
+<button id="clearBtn" type="button">すべて削除</button>
+<input id="file" type="file" accept=".csv,text/csv" hidden>
+</p>
+<div class="scroll"><table><thead><tr><th>支払日</th><th>受けた人</th><th>支払先</th><th>区分</th><th>支払額</th><th>補填額</th><th>セルフ</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="pager"><button id="prev" type="button">前へ</button><span id="pageInfo"></span> <button id="next" type="button">次へ</button></p>
+
+<h2>2. 条件</h2>
+<div class="grid">
+<label>総所得金額等（円・空欄は200万円以上）<input id="income" inputmode="numeric"></label>
+<label>所得税率<select id="rate"><option>0</option><option>5</option><option selected>10</option><option>20</option><option>23</option><option>33</option><option>40</option><option>45</option></select></label>
+</div>
+<label><input id="checkup" type="checkbox"> 申告する本人が2026年に健康診断・予防接種などの取組をした</label>
+
+<h2>3. 比較結果</h2>
+<p id="excluded" class="error"></p>
+<div class="grid">
+<div class="card" id="medicalCard"><div>医療費控除</div><div class="big" id="medical"></div><div id="medicalDetail" class="note"></div></div>
+<div class="card" id="selfCard"><div>セルフメディケーション税制</div><div class="big" id="selfResult"></div><div id="selfDetail" class="note"></div></div>
+</div>
+<p id="verdict"></p>
+<p class="note">2つの制度はどちらか一方だけを選びます。軽減額は「控除額×所得税率×1.021＋控除額×10%」の目安で、実際の税額とは異なることがあります。美容目的や予防目的など、対象にならない支払いは入力しないでください。領収書は自宅で保管してください。</p>
+
+<h2>人・支払先ごとの合計</h2>
+<div class="scroll"><table><thead><tr><th>受けた人</th><th>支払先</th><th>件数</th><th>支払額</th><th>補填額</th></tr></thead><tbody id="groups"></tbody></table></div>
+
+<h2>集計フォーム向けの出力</h2>
+<p class="note">タブ区切りの列順: 氏名・支払先・診療・治療・医薬品購入・介護保険サービス・その他の医療費・支払額・補填額・支払日。<strong>国税庁の様式との照合はしていません。</strong>貼り付け前に、お使いの様式の見出しと列がそろうか確認してください。</p>
+<button id="tsvBtn" type="button">タブ区切りファイルを保存</button>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
