@@ -1,0 +1,20 @@
+name: iryohi-matome
+on:
+  push:
+    paths: ['iryohi-matome/**', '.github/workflows/iryohi-matome.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: iryohi-matome
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: npm run build
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium && node e2e/run.cjs
