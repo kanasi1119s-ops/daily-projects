@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; base-uri 'none'; form-action 'none'">
+<title>入居時の傷の記録帳</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>入居時の傷の記録帳</h1>
+  <p class="noprint">写真とメモはこの端末のブラウザ内にだけ保存します。ブラウザのデータ消去などで失われることがあるので、撮った写真の原本は残し、記録したらバックアップも書き出してください(iPhoneのSafariなどは、しばらく開かないと保存内容を消すことがあります)。</p>
+  <p id="status" role="status" class="noprint"></p>
+
+  <section>
+    <h2>物件</h2>
+    <p id="printInfo" class="printonly"></p>
+    <div class="noprint">
+    <label>物件名・部屋番号(任意)<input id="property" maxlength="100"></label>
+    <label>入居日(鍵の受け取り日)<input id="moveIn" type="date"></label>
+    <label>貸主・管理会社に伝えた日<input id="sent" type="date"></label>
+    <p id="hint"></p>
+    </div>
+  </section>
+
+  <section class="noprint">
+    <h2 id="formTitle">傷・汚れを記録</h2>
+    <form id="form">
+      <label>部屋<input id="room" list="rooms" required maxlength="50"></label>
+      <datalist id="rooms"><option>玄関</option><option>リビング</option><option>寝室</option><option>キッチン</option><option>浴室</option><option>洗面所</option><option>トイレ</option><option>ベランダ</option></datalist>
+      <label>箇所<input id="place" required maxlength="100" placeholder="例: 北側の壁、床の中央"></label>
+      <label>状態<textarea id="note" maxlength="1000" rows="3" placeholder="例: 長さ5cmほどの引っかき傷"></textarea></label>
+      <label>写真(複数可)<input id="photos" type="file" accept="image/*" multiple></label>
+      <button id="save" type="submit">記録する</button>
+      <button id="cancel" type="button" hidden>編集をやめる</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>記録一覧 <span id="count"></span></h2>
+    <div id="list"></div>
+  </section>
+
+  <section class="noprint">
+    <h2>出力とバックアップ</h2>
+    <button id="print" type="button">一覧を印刷 / PDF保存</button>
+    <button id="export" type="button">バックアップを書き出す</button>
+    <label>バックアップを読み込む<input id="import" type="file" accept=".jsonl"></label>
+    <p>バックアップには写真の原本が入ります。写真に位置情報が含まれる場合があるので、他人に渡さないでください。</p>
+  </section>
+
+  <footer>
+    <p>撮影日時は写真ファイル内の情報で、端末の時計に依存し、書き換えも可能です。SHA-256は「同じファイルかどうか」を照合する値で、撮影日や内容を証明するものではありません。このアプリは記録の補助であり、原状回復の費用負担を判断するものではありません。</p>
+  </footer>
+</main>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

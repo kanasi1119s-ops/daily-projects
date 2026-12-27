@@ -1,0 +1,21 @@
+body { font-family: system-ui, sans-serif; margin: 0; line-height: 1.6; color: #1d2329; background: #fff; }
+main { max-width: 720px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.4rem; } h2 { font-size: 1.1rem; border-bottom: 2px solid #2f6f5e; }
+label { display: block; margin: 8px 0; }
+input, textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; padding: 6px; }
+button { font: inherit; padding: 8px 14px; margin: 4px 4px 4px 0; }
+#status { font-weight: bold; white-space: pre-wrap; }
+#status.error { color: #b00020; }
+article { border: 1px solid #ccd; border-radius: 6px; padding: 8px 12px; margin: 8px 0; }
+article h3 { margin: 0; font-size: 1rem; }
+article p { white-space: pre-wrap; overflow-wrap: anywhere; margin: 4px 0; }
+figure { display: inline-block; vertical-align: top; width: 200px; margin: 4px 8px 4px 0; }
+figure img { max-width: 100%; max-height: 200px; }
+figcaption { font-size: .75rem; overflow-wrap: anywhere; }
+footer { font-size: .85rem; color: #555; }
+.printonly { display: none; }
+@media print {
+  .printonly { display: block; white-space: pre-wrap; }
+  .noprint, article button { display: none !important; }
+  article, figure { break-inside: avoid; }
+}
