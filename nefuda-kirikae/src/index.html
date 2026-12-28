@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline' 'self'; base-uri 'none'; form-action 'none'">
+<title>値札きりかえ帳 | 食料品の消費税1%に備える</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="screen">
+  <h1>値札きりかえ帳</h1>
+  <p>飲食料品の消費税が8%から1%になる期間(2027年4月1日〜2029年3月31日)に向けた、値札と掲示の準備表です。入力した内容はこの端末の中だけに保存します。</p>
+  <p class="caution">このツールは参考用です。対象品目(酒類・外食は対象外)や表示のルールは、国税庁の公表資料で確かめてください。</p>
+</header>
+<p id="message" class="screen" role="status" aria-live="polite"></p>
+<main class="screen">
+  <section>
+    <h2>1. 設定</h2>
+    <label>確認する日 <input type="date" id="date"></label>
+    <label>1円未満の端数
+      <select id="rounding">
+        <option value="floor">切り捨て</option>
+        <option value="round">四捨五入</option>
+        <option value="ceil">切り上げ</option>
+      </select>
+    </label>
+    <p id="phase"></p>
+  </section>
+
+  <section>
+    <h2>2. 商品を登録する</h2>
+    <form id="form" novalidate>
+      <label>売場・棚 <input name="shelf" maxlength="30" placeholder="パン棚"></label>
+      <label>商品名 <input name="name" maxlength="60" required></label>
+      <label>金額の種類
+        <select name="basis">
+          <option value="incl">今の税込価格(8%)</option>
+          <option value="excl">本体価格(税抜)</option>
+        </select>
+      </label>
+      <label>金額(円) <input name="amount" inputmode="decimal" required></label>
+      <label>新価格を自分で決める(任意) <input name="fixed" inputmode="numeric"></label>
+      <label class="check"><input type="checkbox" name="eatIn"> 店内飲食(10%)もある</label>
+      <button type="submit" id="submit">追加</button>
+      <button type="button" id="cancel" hidden>編集をやめる</button>
+    </form>
+    <p class="note">本体価格が分かる場合は「本体価格」を選んでください。今の税込価格から逆算すると、元の計算と1円ずれることがあります。</p>
+    <details>
+      <summary>CSVで取り込む・書き出す</summary>
+      <p>見出し: 売場,商品名,入力方式(税込/本体),金額,店内飲食(有),指定新価格,貼替済(済)。必須は商品名と金額です。</p>
+      <label>CSVファイル <input type="file" id="file" accept=".csv,text/csv"></label>
+      <label class="check"><input type="checkbox" id="replace"> 今の一覧を消して置き換える</label>
+      <button type="button" id="export">CSVを書き出す(バックアップ)</button>
+    </details>
+  </section>
+
+  <section>
+    <h2>3. 一覧と貼り替えチェック</h2>
+    <p id="progress"></p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>1%に貼替済</th><th>売場</th><th>商品名</th><th>8%税込</th><th>1%税込</th><th>差</th><th>店内10%</th><th>操作</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <button type="button" id="undo" hidden>削除を元に戻す</button>
+  </section>
+
+  <section>
+    <h2>4. 売場ごとの掲示</h2>
+    <p class="note">2027年2月1日〜5月31日は、値札の貼り替えが難しい事情がある場合に、支払額を誤解させない掲示をすれば、8%と1%のどちらの税込価格でも表示できる特例があります。税抜価格だけの表示はできません。</p>
+    <div id="shelves"></div>
+    <button type="button" id="print-signs">掲示を印刷</button>
+  </section>
+
+  <section>
+    <h2>5. 値札を印刷</h2>
+    <label>値札の税率
+      <select id="tag-rate">
+        <option value="new">1%の値札</option>
+        <option value="old">8%の値札</option>
+      </select>
+    </label>
+    <label>売場 <select id="tag-shelf"></select></label>
+    <label class="check"><input type="checkbox" id="tag-pending"> 貼替が済んでいない商品だけ</label>
+    <button type="button" id="print-tags">値札を印刷</button>
+  </section>
+</main>
+<div id="print-area"></div>
+<noscript>このツールを使うには JavaScript を有効にしてください。</noscript>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
