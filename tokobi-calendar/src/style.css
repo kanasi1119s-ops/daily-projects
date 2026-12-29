@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; background: #f5f8fa; color: #1c2a33; line-height: 1.7; }
+main { max-width: 640px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.5rem; margin: 8px 0; }
+h2 { font-size: 1.1rem; margin-top: 0; }
+form, section { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 4px #0001; }
+label { display: block; margin-bottom: 12px; font-weight: 600; }
+select, input[type=date] { display: block; width: 100%; min-width: 0; font: inherit; padding: 8px; border: 1px solid #6f818c; border-radius: 8px; background: #fff; color: inherit; }
+small { display: block; font-weight: 400; color: #52646f; }
+fieldset { border: 0; padding: 0; margin: 0 0 12px; }
+legend { font-weight: 600; }
+.radio { display: inline-block; margin: 0 16px 4px 0; font-weight: 400; }
+.big { font-size: 1.3rem; }
+.big strong { font-size: 1.8rem; color: #0b6b4f; }
+.big span, .big strong, .nowrap { display: inline-block; white-space: nowrap; }
+.print-only { display: none; }
+.rule { color: #52646f; }
+.error { color: #b00020; font-weight: 600; }
+.warn { background: #fff4d6; border-radius: 8px; padding: 12px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border-bottom: 1px solid #dde5ea; text-align: left; padding: 6px; }
+.calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; margin: 12px 0; text-align: center; font-size: .85rem; }
+.head { font-weight: 600; }
+.cell { border-radius: 6px; padding: 4px 0; min-height: 52px; border: 1px solid #dde5ea; }
+.cell.rest { background: #ffe3e3; }
+.cell.back { background: #0b6b4f; color: #fff; }
+.cell.back small { color: #fff; }
+.message { border: 1px dashed #6f818c; border-radius: 8px; padding: 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button { font: inherit; padding: 8px 16px; border-radius: 8px; border: 1px solid #0b6b4f; background: #0b6b4f; color: #fff; cursor: pointer; }
+footer { font-size: .85rem; color: #52646f; }
+@media print { .print-only { display: block; } form, .actions { display: none; } body { background: #fff; } .cell { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
