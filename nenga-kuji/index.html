@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>年賀くじ照合帳</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>年賀くじ照合帳</h1>
+<p class="lead">届いた年賀はがきの番号を控えておき、当せん番号が出たらまとめて照合します。入力した内容はこの端末のブラウザにだけ保存します。</p>
+<p class="note">日本郵便とは関係のない非公式のツールです。当せん番号と引き換え条件は、必ず日本郵便の発表とはがきの現物で確認してください。</p>
+
+<section>
+<h2>1. はがきの番号を入力</h2>
+<form id="add-form">
+  <label>番号(下2〜6けた)<input id="number" inputmode="numeric" autocomplete="off" maxlength="12"></label>
+  <label>メモ(差出人など・任意)<input id="memo" autocomplete="off" maxlength="100"></label>
+  <button type="submit">追加</button>
+</form>
+<p id="add-msg" role="status"></p>
+<details>
+  <summary>まとめて貼り付ける</summary>
+  <label>1行に1枚(番号のあとに空白とメモ)<textarea id="bulk" rows="5"></textarea></label>
+  <button type="button" id="bulk-add">まとめて追加</button>
+</details>
+</section>
+
+<section>
+<h2>2. 当せん番号を入力</h2>
+<p>2027年用の抽せんは2027年1月25日の予定です(公開情報の検索による)。けた数は発表に合わせて直せます。複数の番号は空白で区切ります。</p>
+<div id="prizes"></div>
+<button type="button" id="add-prize">等級を追加</button>
+</section>
+
+<section>
+<h2>3. 結果</h2>
+<p id="summary" role="status"></p>
+<label class="inline"><input type="checkbox" id="only-hit">当せん・要確認だけ表示</label>
+<table>
+<thead><tr><th>番号</th><th>メモ</th><th>結果</th><th>引換済</th><th><span class="sr">操作</span></th></tr></thead>
+<tbody id="list"></tbody>
+</table>
+<div class="actions">
+  <button type="button" id="print">印刷</button>
+  <button type="button" id="csv">CSVを保存</button>
+  <button type="button" id="backup">バックアップを保存</button>
+  <label class="file">バックアップを読み込む<input type="file" id="restore" accept=".json,application/json"></label>
+  <button type="button" id="undo" hidden>削除を取り消す</button>
+  <button type="button" id="clear">すべて消す</button>
+</div>
+</section>
+</main>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

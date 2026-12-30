@@ -1,0 +1,27 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;line-height:1.6;background:#fbf8f3;color:#222}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{color:#a51d2d;margin:8px 0}
+h2{font-size:1.1rem}
+section{background:#fff;border:1px solid #e5ded2;border-radius:8px;padding:12px;margin:12px 0}
+.note{font-size:.85rem;color:#555}
+label{display:block;margin:6px 0}
+label.inline{display:flex;gap:6px;align-items:center}
+input:not([type=checkbox]),textarea,select{display:block;width:100%;font-size:16px;padding:8px;border:1px solid #999;border-radius:4px}
+button,.file{font-size:1rem;padding:8px 14px;border-radius:4px;border:1px solid #a51d2d;background:#fff;color:#a51d2d;cursor:pointer}
+button[type=submit]{background:#a51d2d;color:#fff}
+.file{display:inline-block;margin:0}
+.file input{font-size:.8rem;max-width:100%}
+.prize{display:grid;grid-template-columns:1fr 1.3fr 1.7fr;gap:6px;margin-bottom:8px}
+.error{color:#a51d2d;grid-column:1/-1;margin:0;font-size:.85rem}
+table{width:100%;border-collapse:collapse;margin:8px 0}
+th,td{border-bottom:1px solid #ddd;padding:6px 4px;text-align:left;vertical-align:middle;overflow-wrap:anywhere}
+th{font-size:.8rem;white-space:nowrap}
+td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+select{padding-left:4px!important}
+tr.win{background:#fff1c2}
+tr.check{background:#e8f0ff}
+td button{padding:4px 8px;font-size:.85rem;white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media print{form,details,.actions,button,#prizes input,.inline,#add-msg{display:none!important}body{background:#fff}section{border:0}section:nth-of-type(-n+2){display:none}th:nth-child(5),td:nth-child(5){display:none}}
