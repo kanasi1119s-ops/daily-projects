@@ -150,6 +150,41 @@ await check('印刷では報告書だけが出て、記入例はA4 1枚', async 
   const pdf = (await p.pdf({ preferCSSPageSize: true })).toString('latin1');
   assert.equal((pdf.match(/\/Type\s*\/Page\b/g) ?? []).length, 1);
 });
+await check('保存が使えないブラウザでは、退避したと言わない', async () => {
+  const p = await (await browser.newContext()).newPage();
+  await p.addInitScript(() => {
+    Storage.prototype.getItem = Storage.prototype.setItem = () => { throw new Error('blocked'); };
+  });
+  await p.goto(url);
+  await p.locator('#alert', { hasText: '保存できません' }).waitFor();
+  assert.doesNotMatch(await p.locator('#alert').textContent(), /退避/);
+});
+await check('監査用に出納帳も一緒に印刷できる', async () => {
+  const p = await (await browser.newContext()).newPage();
+  p.on('dialog', (d) => d.accept());
+  await p.goto(url);
+  await p.locator('#demo').click();
+  await p.emulateMedia({ media: 'print' });
+  assert.doesNotMatch(await p.locator('#report').textContent(), /防災訓練/);
+  await p.emulateMedia({ media: 'screen' });
+  await p.locator('#with-ledger').check();
+  await p.emulateMedia({ media: 'print' });
+  assert.match(await p.locator('#report').textContent(), /監査の結果.*防災訓練/);
+});
+await check('2つのタブで開いても古い内容で上書きしない', async () => {
+  const ctx = await browser.newContext();
+  const a = await ctx.newPage(); const b = await ctx.newPage();
+  await a.goto(url); await b.goto(url);
+  await add(a, { date: '2026-05-01', type: 'income', amount: '100' });
+  await add(b, { date: '2026-05-02', type: 'income', amount: '200' });
+  await a.reload();
+  assert.match(await nextCarry(a), /= 300円/);
+});
+await check('すべての入力欄に名前がある', async () => {
+  const unnamed = await page.evaluate(() => [...document.querySelectorAll('input, select')]
+    .filter((e) => !e.labels.length && !e.getAttribute('aria-label')).map((e) => e.outerHTML));
+  assert.deepEqual(unnamed, []);
+});
 await check('画面のエラーがない', async () => assert.deepEqual(errors, []));
 
 if (process.env.SHOT_DIR) {

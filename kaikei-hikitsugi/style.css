@@ -33,4 +33,6 @@ footer { font-size: .8rem; color: #525b6b; margin-top: 24px; }
   h2 { border: 0; padding: 0; text-align: center; margin-top: 0; }
   th { background: none; }
   tr, .sign { break-inside: avoid; }
+  .appendix { break-before: page; font-size: 9pt; }
+  .appendix th, .appendix td { padding: 2px 4px; white-space: normal; min-width: 0; }
 }

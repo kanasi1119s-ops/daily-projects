@@ -36,7 +36,8 @@ function load() {
   } catch {
     // 壊れたデータは上書きせず別の場所に退避する
     try {
-      if (raw !== null) localStorage.setItem(BROKEN_KEY, raw);
+      if (raw === null) throw new Error('storage unavailable');
+      localStorage.setItem(BROKEN_KEY, raw);
       queueMicrotask(() => showAlert('保存データを読み込めなかったため、空の帳簿を表示しています。元のデータはブラウザ内に退避しました。ひきつぎファイルがあれば読み込んでください。'));
     } catch {
       queueMicrotask(() => showAlert('このブラウザでは保存できません。閉じる前にひきつぎファイルを保存してください。'));
@@ -162,6 +163,18 @@ function reportTable(title, section, extraFirst) {
   return el('div', {}, el('h3', { textContent: title }), el('div', { className: 'scroll' }, el('table', {}, head, body)));
 }
 
+function ledgerAppendix() {
+  const names = new Map(state.categories.map((c) => [c.id, c.name]));
+  const head = el('tr', {}, ...['日付', '費目', '摘要', '収入', '支出', '残高', '領収書'].map((t) => el('th', { textContent: t })));
+  const body = ledger(state).map((e) => el('tr', {},
+    td(e.date), td(names.get(e.categoryId), 'wrap'), td(e.memo, 'wrap'),
+    td(e.type === 'income' ? yen(e.amount) : '', 'num'), td(e.type === 'expense' ? yen(e.amount) : '', 'num'),
+    td(yen(e.balance), 'num'), td(e.receipt, 'wrap')));
+  return el('div', { className: 'appendix' },
+    el('h3', { textContent: `出納帳(前年度繰越金 ${yen(state.carry)})` }),
+    el('div', { className: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...body))));
+}
+
 function renderReport() {
   const s = summarize(state);
   const r = reconcile(state);
@@ -181,6 +194,8 @@ function renderReport() {
   parts.push(el('div', { className: 'sign' },
     el('p', { textContent: `上記のとおり報告します。　　　年　　月　　日　会計 ${state.treasurer}　　　　　　印` }),
     el('p', { textContent: '監査の結果、適正であると認めます。　　　年　　月　　日　監査　　　　　　　　　印' })));
+  // 署名欄は収支報告書のページに残し、出納帳はその後ろに付ける
+  if ($('#with-ledger').checked) parts.push(ledgerAppendix());
   $('#report').replaceChildren(...parts);
 }
 
@@ -310,6 +325,7 @@ function download(filename, text, type) {
 }
 const fileBase = () => `${(state.org || '会計').replace(/[\\/:*?"<>|]/g, '_')}_${state.start.slice(0, 4) || 'nendo'}`;
 
+$('#with-ledger').addEventListener('change', renderReport);
 $('#print').addEventListener('click', () => window.print());
 $('#csv').addEventListener('click', () => download(`${fileBase()}_出納帳.csv`, toCsv(state, ledger(state)), 'text/csv;charset=utf-8'));
 const exportFile = () => download(`${fileBase()}_ひきつぎ.json`, JSON.stringify(state, null, 2), 'application/json');
