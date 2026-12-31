@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>会計ひきつぎ帳 | 自治会・PTA・サークルの出納帳と収支報告書</title>
+<meta name="description" content="自治会・PTA・サークルの会計係向け。登録不要、ブラウザ内で出納帳をつけて収支報告書を印刷できます。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="noprint">
+  <h1>会計ひきつぎ帳</h1>
+  <p>自治会・PTA・サークルの会計係向け。入力内容はこの端末のブラウザ内にだけ保存され、外部へ送信されません。</p>
+</header>
+<p id="alert" class="alert noprint" role="alert" hidden></p>
+<noscript><p class="alert">このツールを使うにはJavaScriptを有効にしてください。</p></noscript>
+<main>
+  <section class="noprint" aria-labelledby="h-basic">
+    <h2 id="h-basic">1. 団体と会計年度</h2>
+    <form id="basic" class="grid" autocomplete="off">
+      <label>団体名<input name="org" maxlength="80"></label>
+      <label>会計担当者<input name="treasurer" maxlength="40"></label>
+      <label>年度の開始日<input name="start" type="date"></label>
+      <label>年度の終了日<input name="end" type="date"></label>
+      <label>前年度繰越金(円)<input name="carry" inputmode="numeric"></label>
+    </form>
+  </section>
+
+  <section class="noprint" aria-labelledby="h-cat">
+    <h2 id="h-cat">2. 費目と予算</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>区分</th><th>費目名</th><th>予算(円)</th><th><span class="sr">操作</span></th></tr></thead>
+      <tbody id="cats"></tbody>
+    </table></div>
+    <form id="addcat" class="row" autocomplete="off">
+      <select name="type" aria-label="追加する費目の区分"><option value="income">収入</option><option value="expense">支出</option></select>
+      <input name="name" maxlength="40" placeholder="費目名" aria-label="追加する費目名" required>
+      <button>費目を追加</button>
+    </form>
+  </section>
+
+  <section class="noprint" aria-labelledby="h-entry">
+    <h2 id="h-entry">3. 出納帳</h2>
+    <form id="entry" class="grid" autocomplete="off" novalidate>
+      <label>日付<input name="date" type="date"></label>
+      <label>区分<select name="type"><option value="expense">支出</option><option value="income">収入</option></select></label>
+      <label>費目<select name="categoryId"></select></label>
+      <label>金額(円)<input name="amount" inputmode="numeric"></label>
+      <label>摘要<input name="memo" maxlength="200"></label>
+      <label>領収書番号<input name="receipt" maxlength="30"></label>
+      <div class="row">
+        <button id="submit">追加する</button>
+        <button type="button" id="cancel" hidden>編集をやめる</button>
+      </div>
+    </form>
+    <p id="entry-error" class="error" role="alert"></p>
+    <div class="scroll"><table>
+      <thead><tr><th>日付</th><th>費目</th><th>摘要</th><th>収入</th><th>支出</th><th>残高</th><th>領収書</th><th><span class="sr">操作</span></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+
+  <section class="noprint" aria-labelledby="h-check">
+    <h2 id="h-check">4. 残高合わせと見直し</h2>
+    <form id="actual" class="grid" autocomplete="off">
+      <label>手元の現金(円)<input name="cash" inputmode="numeric"></label>
+      <label>預金残高(円)<input name="bank" inputmode="numeric"></label>
+    </form>
+    <p id="recon" aria-live="polite"></p>
+    <ul id="warnings"></ul>
+  </section>
+
+  <section id="report" aria-labelledby="h-report"></section>
+
+  <section class="noprint" aria-labelledby="h-save">
+    <h2 id="h-save">5. 印刷・保存・引き継ぎ</h2>
+    <p>ブラウザのデータを消すと記録も消えます。こまめに「ひきつぎファイル」を保存してください。ファイルには団体の会計内容がそのまま入るため、取り扱いに注意してください。</p>
+    <div class="row">
+      <button type="button" id="print">収支報告書を印刷</button>
+      <button type="button" id="csv">出納帳をCSVで保存</button>
+      <button type="button" id="export">ひきつぎファイルを保存</button>
+      <label class="file">ひきつぎファイルを読み込む<input type="file" id="import" accept=".json,application/json"></label>
+    </div>
+    <div class="row">
+      <button type="button" id="demo">記入例を入れる</button>
+      <button type="button" id="next">次年度の帳簿を作る</button>
+      <button type="button" id="reset" class="danger">すべて消す</button>
+    </div>
+  </section>
+</main>
+<footer class="noprint">
+  <p>このツールは記録と集計の補助です。監査や総会の承認、法人・課税に関わる会計の要件を満たすことは保証しません。団体の規約に従ってご利用ください。</p>
+</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
