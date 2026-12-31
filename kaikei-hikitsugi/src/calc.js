@@ -1,5 +1,6 @@
 // 金額はすべて円の整数で扱う。
-export const MAX_AMOUNT = 1_000_000_000_000;
+// 1件100億円まで。上限件数を合計しても整数の精度を超えない。
+export const MAX_AMOUNT = 10_000_000_000;
 
 /** 入力文字列を円の整数にする。解釈できなければ null。 */
 export function parseAmount(input) {

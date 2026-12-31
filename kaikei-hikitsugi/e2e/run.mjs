@@ -107,10 +107,37 @@ await check('壊れた保存データは退避する', async () => {
   assert.equal(await page.evaluate(() => localStorage.getItem('kaikei-hikitsugi:v1:broken')), '{oops');
 });
 
+await check('5桁の年の日付で帳簿が失われない', async () => {
+  const p = await (await browser.newContext()).newPage();
+  p.on('dialog', (d) => d.accept());
+  await p.goto(url);
+  await p.locator('#demo').click();
+  await p.locator('#basic [name=end]').fill('20270-03-31');
+  await p.locator('#basic [name=end]').dispatchEvent('change');
+  await p.reload();
+  assert.equal(await p.locator('#basic [name=org]').inputValue(), 'さくら町内会(記入例)');
+});
+await check('繰越金が上限を超える次年度は作らず、帳簿が残る', async () => {
+  const p = await (await browser.newContext()).newPage();
+  p.on('dialog', (d) => d.accept());
+  await p.goto(url);
+  await p.locator('#basic [name=carry]').fill('10000000000');
+  await p.locator('#basic [name=carry]').press('Tab');
+  await add(p, { date: '2026-05-01', type: 'income', amount: '10000000000' });
+  await p.locator('#next').click();
+  await p.reload();
+  assert.equal(await p.locator('#rows tr td:nth-child(8) button').count(), 2);
+});
+await check('年度外の明細は印刷される報告書にも注記する', async () => {
+  const p = await (await browser.newContext()).newPage();
+  await p.goto(url);
+  await add(p, { date: '2020-01-01', type: 'income', amount: '1' });
+  assert.match(await p.locator('#report').textContent(), /会計期間外の日付の明細が1件/);
+});
 const mobile = await open({ width: 360, height: 740 });
 await check('スマホ幅で横にはみ出さない(長い入力あり)', async () => {
   await mobile.locator('#demo').click();
-  await add(mobile, { date: '2026-05-02', type: 'expense', amount: '999999999999', memo: 'あ'.repeat(200), receipt: 'X'.repeat(30) });
+  await add(mobile, { date: '2026-05-02', type: 'expense', amount: '9999999999', memo: 'あ'.repeat(200), receipt: 'X'.repeat(30) });
   const over = await mobile.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   assert.ok(over <= 0, `${over}px`);
 });

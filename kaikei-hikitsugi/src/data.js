@@ -1,6 +1,8 @@
 import { isValidDate, MAX_AMOUNT } from './calc.js';
 
 export const VERSION = 1;
+export const MAX_CATEGORIES = 200;
+export const MAX_ENTRIES = 10000;
 
 export function newId() {
   return Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -38,7 +40,7 @@ export function validate(raw) {
 
   if (!obj(raw) || raw.version !== VERSION) fail('このアプリの保存データではありません');
   if (!Array.isArray(raw.categories) || !Array.isArray(raw.entries) || !obj(raw.actual)) fail('データの形が不正です');
-  if (raw.categories.length > 200 || raw.entries.length > 10000) fail('件数が多すぎます');
+  if (raw.categories.length > MAX_CATEGORIES || raw.entries.length > MAX_ENTRIES) fail('件数が多すぎます');
 
   const ids = new Map();
   const categories = raw.categories.map((c) => {

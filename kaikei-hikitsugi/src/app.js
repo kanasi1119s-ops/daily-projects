@@ -1,5 +1,5 @@
-import { parseAmount, isValidDate, yen, ledger, summarize, reconcile, warnings } from './calc.js';
-import { emptyState, validate, toCsv, nextYear, newId } from './data.js';
+import { MAX_AMOUNT, parseAmount, isValidDate, yen, ledger, summarize, reconcile, warnings } from './calc.js';
+import { MAX_CATEGORIES, MAX_ENTRIES, emptyState, validate, toCsv, nextYear, newId } from './data.js';
 
 const KEY = 'kaikei-hikitsugi:v1';
 const BROKEN_KEY = `${KEY}:broken`;
@@ -47,6 +47,12 @@ function load() {
 
 function save() {
   try {
+    validate(state); // 読み戻せない内容は保存しない(前回の保存を残す)
+  } catch (e) {
+    showAlert(`保存できない内容があります: ${e.message}`);
+    return;
+  }
+  try {
     localStorage.setItem(KEY, JSON.stringify(state));
   } catch {
     showAlert('ブラウザに保存できませんでした。閉じる前にひきつぎファイルを保存してください。');
@@ -89,6 +95,8 @@ function renderCategories() {
       save();
       renderDerived();
       name.setAttribute('aria-label', `${v}の費目名`);
+      budget.setAttribute('aria-label', `${v}の予算`);
+      del.setAttribute('aria-label', `${v}を削除`);
     });
     const budget = el('input', { value: c.budget, inputMode: 'numeric', 'aria-label': `${c.name}の予算` });
     budget.addEventListener('change', () => {
@@ -168,6 +176,8 @@ function renderReport() {
   if (r) {
     parts.push(el('p', { textContent: `繰越金の内訳: 現金 ${yen(state.actual.cash ?? 0)}、預金 ${yen(state.actual.bank ?? 0)}${r.diff ? `(帳簿との差額 ${yen(r.diff)})` : ''}` }));
   }
+  const outside = state.entries.filter((e) => (state.start && e.date < state.start) || (state.end && e.date > state.end)).length;
+  if (outside) parts.push(el('p', { textContent: `※会計期間外の日付の明細が${outside}件含まれています。` }));
   parts.push(el('div', { className: 'sign' },
     el('p', { textContent: `上記のとおり報告します。　　　年　　月　　日　会計 ${state.treasurer}　　　　　　印` }),
     el('p', { textContent: '監査の結果、適正であると認めます。　　　年　　月　　日　監査　　　　　　　　　印' })));
@@ -218,7 +228,8 @@ entryForm.addEventListener('submit', (ev) => {
   const amount = parseAmount(f.amount.value);
   const error = !isValidDate(f.date.value) ? '日付を入力してください。'
     : !f.categoryId.value ? 'この区分の費目がありません。先に費目を追加してください。'
-    : !amount ? '金額は1以上の整数で入力してください。' : '';
+    : !amount ? '金額は1以上100億以下の整数で入力してください。'
+    : !editing && state.entries.length >= MAX_ENTRIES ? `明細は${MAX_ENTRIES}件までです。` : '';
   $('#entry-error').textContent = error;
   if (error) return;
   const data = {
@@ -245,6 +256,10 @@ basic.addEventListener('change', (ev) => {
     }
     state.carry = n;
     ev.target.value = n;
+  } else if ((name === 'start' || name === 'end') && value !== '' && !isValidDate(value)) {
+    showAlert('年度の日付は西暦4桁で入力してください。');
+    ev.target.value = state[name];
+    return;
   } else {
     state[name] = value.trim();
   }
@@ -278,6 +293,10 @@ $('#addcat').addEventListener('submit', (ev) => {
     showAlert('費目名は空欄や重複にできません。');
     return;
   }
+  if (state.categories.length >= MAX_CATEGORIES) {
+    showAlert(`費目は${MAX_CATEGORIES}件までです。`);
+    return;
+  }
   state.categories.push({ id: newId(), type, name, budget: 0 });
   form.elements.name.value = '';
   showAlert('');
@@ -293,7 +312,8 @@ const fileBase = () => `${(state.org || '会計').replace(/[\\/:*?"<>|]/g, '_')}
 
 $('#print').addEventListener('click', () => window.print());
 $('#csv').addEventListener('click', () => download(`${fileBase()}_出納帳.csv`, toCsv(state, ledger(state)), 'text/csv;charset=utf-8'));
-$('#export').addEventListener('click', () => download(`${fileBase()}_ひきつぎ.json`, JSON.stringify(state, null, 2), 'application/json'));
+const exportFile = () => download(`${fileBase()}_ひきつぎ.json`, JSON.stringify(state, null, 2), 'application/json');
+$('#export').addEventListener('click', exportFile);
 
 const hasData = () => state.entries.length > 0 || state.org !== '' || state.carry > 0;
 
@@ -352,7 +372,12 @@ $('#next').addEventListener('click', () => {
     showAlert('帳簿残高がマイナスのため、次年度の帳簿を作れません。記録を見直してください。');
     return;
   }
-  if (!confirm(`繰越金 ${yen(carry)} で次年度の帳簿を作ります。今年度の明細は画面から消えます。\n先に「ひきつぎファイル」を保存しましたか?`)) return;
+  if (carry > MAX_AMOUNT) {
+    showAlert('繰越金が上限(100億円)を超えるため、次年度の帳簿を作れません。');
+    return;
+  }
+  if (!confirm(`繰越金 ${yen(carry)} で次年度の帳簿を作ります。今年度の明細は画面から消えます。\n今年度分のひきつぎファイルを自動で保存してから作ります。`)) return;
+  exportFile();
   replaceState(nextYear(state, carry));
 });
 
