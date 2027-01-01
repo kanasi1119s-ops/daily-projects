@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="蛍光灯の型番を入力すると、製造・輸出入の禁止時期と交換の優先順位が分かる棚卸し台帳。入力内容は端末内だけに保存します。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>あかり棚卸し｜蛍光灯2027年の交換台帳</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>あかり棚卸し</h1>
+  <p>蛍光灯の型番を入れると、製造・輸出入の禁止時期と交換の優先順位が分かる台帳です。<br>基準日：<span id="today"></span>（お使いの端末の日付）</p>
+  <p class="note">禁止されるのは<strong>製造と輸出入</strong>です。今ある蛍光灯の使用や、在庫の販売・購入は禁止されません。</p>
+</header>
+<main>
+  <section class="no-print">
+    <h2>1. ランプを登録する</h2>
+    <form id="form" autocomplete="off">
+      <label>場所<input name="place" maxlength="60" placeholder="例：2階事務所"></label>
+      <label>型番（ランプの印字）<input name="model" maxlength="60" required placeholder="例：FL40SS・W/37"></label>
+      <label>本数<input name="count" type="number" min="1" max="99999" value="1" required></label>
+      <label>1日の点灯時間<input name="hours" type="number" min="0" max="24" step="0.5" value="8" required></label>
+      <label>年間の点灯日数<input name="days" type="number" min="0" max="366" value="250" required></label>
+      <label>消費電力W（任意）<input name="watts" type="number" min="0" max="1000" step="0.1"></label>
+      <label>交換後LEDのW（任意）<input name="ledWatts" type="number" min="0" max="1000" step="0.1"></label>
+      <div class="actions"><button id="submit" type="submit">台帳に追加</button><button id="cancel" type="button" hidden>編集をやめる</button></div>
+    </form>
+    <p id="preview" role="status"></p>
+  </section>
+
+  <section>
+    <h2>2. 集計</h2>
+    <dl class="summary">
+      <div><dt>登録本数</dt><dd id="s-lamps">0</dd></div>
+      <div><dt>禁止期間に入った区分（本）</dt><dd id="s-banned">0</dd></div>
+      <div><dt>今後禁止になる区分（本）</dt><dd id="s-upcoming">0</dd></div>
+      <div><dt>うち型番の確認が必要（本）</dt><dd id="s-check">0</dd></div>
+      <div><dt>年間の削減額（試算）</dt><dd id="s-yen">0円</dd></div>
+    </dl>
+    <div class="settings no-print">
+      <label>電気料金の単価（円/kWh）<input id="yenPerKwh" type="number" min="0" max="1000" step="0.1"></label>
+      <label>LEDの消費電力（現状比 %）<input id="ledRatio" type="number" min="10" max="100" step="1"></label>
+    </div>
+    <p class="small">削減額は「（現在のW − LEDのW）× 本数 × 点灯時間 × 日数 × 単価」の単純な試算です。安定器の消費電力、基本料金、燃料費調整、工事費は含みません。削減を保証するものではありません。</p>
+  </section>
+
+  <section>
+    <h2>3. 台帳（交換の優先順）</h2>
+    <div class="actions no-print">
+      <button id="export" type="button">CSVで保存</button>
+      <label class="file">CSVを読み込む<input id="import" type="file" accept=".csv,text/csv"></label>
+      <button id="print" type="button">印刷（見積もり相談用）</button>
+    </div>
+    <p id="save-note" role="alert"></p>
+    <p id="empty">まだ登録がありません。上の欄から型番を入力してください。</p>
+    <table id="table" hidden>
+      <thead><tr><th>場所</th><th>型番</th><th>本数</th><th>規制の状況</th><th>年間の削減額（試算）</th><th class="no-print">操作</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>交換の前に必ず確認</h2>
+    <ul>
+      <li><strong>蛍光灯の器具に、直管LEDランプをそのまま差し込まないでください。</strong>安定器との組み合わせが合わないと発煙・焼損のおそれがあります。器具ごとの交換が基本です。配線工事は電気工事士に依頼してください。</li>
+      <li>古い器具（目安は設置から10年以上）は、器具ごとの点検・交換を相談してください。</li>
+      <li>非常灯・誘導灯は法令に基づく器具です。必ず専門業者に相談してください。</li>
+      <li>廃棄：家庭は自治体の分別ルールに従ってください。事業所から出る蛍光ランプは「水銀使用製品産業廃棄物」です。割らずに保管し、許可業者に依頼してください。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>このツールの前提</h2>
+    <ul>
+      <li>禁止開始日：電球形30W以下 2026-01-01／電球形30W超・コンパクト形・直管と環形のハロりん酸塩系 2027-01-01／それ以外の直管と環形 2028-01-01。</li>
+      <li>出典：環境省「一般照明用の蛍光ランプの規制について」（2027-01-01確認）。最新情報は必ず原文で確認してください。</li>
+      <li>型番からの区分は目安です。「要確認」と表示されたものはメーカーや販売店に確認してください。</li>
+      <li>入力内容はこの端末のブラウザ内にだけ保存し、外部に送信しません。</li>
+    </ul>
+  </section>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
