@@ -1,0 +1,12 @@
+{
+  "name": "lease-soroban",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test test/*.test.js",
+    "build": "node build.mjs",
+    "e2e": "node e2e/run.mjs"
+  }
+}

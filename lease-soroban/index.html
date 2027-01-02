@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>リース計上そろばん|新リース会計基準の簡易試算</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+<h1>リース計上そろばん</h1>
+<p>事務所・駐車場・車などの契約一覧から、新リース会計基準(2027年4月1日以後開始する年度から強制適用)の使用権資産とリース負債を試算します。入力内容はこの端末の中だけで扱い、送信しません。</p>
+<p class="warn">これは概算です。対象となる会社かどうか、リース期間、割引率、計上額は、会計監査人や税理士に確認してください。税務上の処理は扱いません。</p>
+</header>
+<main>
+<section class="noprint">
+<h2>1. 前提</h2>
+<form id="settings" novalidate>
+<label>適用初年度の期首<input type="month" id="applyStart" placeholder="2027-04"></label>
+<label class="check"><input type="checkbox" id="useShort">短期(12か月以内)は計上しない</label>
+<label class="check"><input type="checkbox" id="useLow">少額は計上しない</label>
+<label>少額の目安(契約ごとのリース料総額・円)<input id="lowLimit" inputmode="numeric"></label>
+</form>
+<p class="hint noprint">期首は決算月に合わせて変えてください(3月決算は2027-04、12月決算は2028-01)。</p>
+<p id="settingsError" class="error" role="alert"></p>
+</section>
+<section class="noprint">
+<h2>2. 契約を入力</h2>
+<form id="form" novalidate>
+<label>契約名<input id="name" maxlength="60" placeholder="本社事務所"></label>
+<label>開始年月<input type="month" id="start" placeholder="2027-04"></label>
+<label>リース期間(月)<input id="term" inputmode="numeric" placeholder="60"></label>
+<label>月額(税抜・円)<input id="payment" inputmode="numeric" placeholder="300,000"></label>
+<label>支払<select id="timing"><option value="advance">前払</option><option value="arrears">後払</option></select></label>
+<label>年利率(%)<input id="rate" inputmode="decimal" placeholder="1.5"></label>
+<label class="check"><input type="checkbox" id="purchaseOption">購入オプションあり</label>
+<div class="buttons"><button type="submit" id="save">追加</button><button type="button" id="cancel" hidden>編集をやめる</button></div>
+</form>
+<p id="formError" class="error" role="alert"></p>
+<p class="hint">期間は解約できない期間に、延長・解約の選択権のうち行使が合理的に確実な分を加えた月数です。利率は、貸手の利率が分からなければ自社が追加で借り入れる場合の利率を使います。</p>
+<div class="buttons">
+<label class="file">CSVを取り込む(一覧を置き換え)<input type="file" id="import" accept=".csv,text/csv"></label>
+<button type="button" id="exportContracts">契約一覧をCSV保存</button>
+<button type="button" id="sample">記入例を入れる</button>
+<button type="button" id="clear">すべて消す</button>
+</div>
+</section>
+<p id="notice" role="status"></p>
+<section>
+<h2>3. 契約ごとの判定</h2>
+<div class="scroll"><table id="contracts"></table></div>
+<ul id="notes"></ul>
+</section>
+<section>
+<h2>4. 年度ごとの影響(円)</h2>
+<p id="excluded" class="warn" hidden></p>
+<div class="scroll"><table id="years"></table></div>
+<p class="hint">「費用の差」は、新基準の費用(利息+償却費+簡便扱いのリース料)から、支払リース料をそのまま費用にする場合を引いた額です。「新規計上」には期首移行の分を含みます。前払の契約は、初回の支払分も計上額と「支払」に含みます。まだ始まっていない契約は、開始する年度から表に入ります。</p>
+<div class="buttons noprint"><button type="button" id="exportYears">年度集計をCSV保存</button><button type="button" id="print">印刷</button></div>
+</section>
+<section id="detail" hidden>
+<h2>5. 月次の償却表: <span id="detailName"></span></h2>
+<div class="buttons noprint"><button type="button" id="exportSchedule">この表をCSV保存</button></div>
+<div class="scroll tall"><table id="schedule"></table></div>
+</section>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

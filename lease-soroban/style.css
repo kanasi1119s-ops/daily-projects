@@ -1,0 +1,35 @@
+:root { --ink: #1c2430; --line: #d5dbe4; --accent: #1d5fbf; --bg: #f6f8fb; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.7 system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+header, main { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+h1 { font-size: 1.5rem; margin-bottom: 4px; }
+h2 { font-size: 1.1rem; margin-top: 0; }
+section { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin: 16px 0; }
+form { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; align-items: end; }
+label { display: flex; flex-direction: column; font-size: .85rem; }
+label.check { flex-direction: row; gap: 6px; align-items: center; min-height: 36px; }
+input, select, button { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: inherit; }
+button { cursor: pointer; border-color: var(--accent); color: var(--accent); }
+button[type=submit] { background: var(--accent); color: #fff; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-top: 8px; }
+.warn { background: #fff6da; border: 1px solid #e7c964; padding: 8px 12px; border-radius: 6px; }
+.error { color: #b3261e; white-space: pre-line; }
+.error:empty, #notice:empty { display: none; }
+.hint { font-size: .82rem; color: #56606e; }
+.scroll { overflow-x: auto; }
+.tall { max-height: 420px; overflow-y: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { border: 1px solid var(--line); padding: 4px 8px; white-space: nowrap; text-align: right; }
+th { background: #eef2f8; }
+td:first-child, th:first-child { text-align: left; }
+td button { padding: 2px 8px; margin-right: 4px; }
+@media print {
+  .noprint, td.actions, th.actions { display: none; }
+  body { background: #fff; font-size: 10px; }
+  section { border: 0; padding: 0; }
+  .scroll, .tall { overflow: visible; max-height: none; }
+  th, td { padding: 2px 3px; }
+  th { white-space: normal; }
+  table { font-size: 9px; }
+  @page { size: A4 landscape; margin: 10mm; }
+}
